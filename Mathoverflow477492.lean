@@ -460,10 +460,10 @@ private theorem gg_d {n} {f : gg_E n -> ℝ} {x} (h : 0 < f x) :
 
 /-- A positive smooth conformal factor defines a smooth Riemannian metric on `ℝ^n`. -/
 theorem conformalMetric_isSmooth {n : ℕ} {φ : EuclideanSpace ℝ (Fin n) → ℝ}
-    (hφ : ContDiff ℝ ∞ φ) (hpos : ∀ x, 0 < φ x) :
-    IsSmoothRiemannianMetric n (conformalMetric n φ) :=
- ⟨fun _ _ => (hφ.pow 2).mul contDiff_const, fun x => .smul .one (sq_pos_of_pos (hpos x))⟩
-
+  (hφ : ContDiff ℝ ∞ φ) (hpos : ∀ x, 0 < φ x) : IsSmoothRiemannianMetric n (conformalMetric n φ) :=
+ ⟨fun _ _ => (hφ.pow 2).mul contDiff_const, fun x => .of_dotProduct_mulVec_pos
+  (by simp [conformalMetric, Matrix.IsHermitian]) fun v hv => (mul_pos (pow_pos (hpos x) 2)
+  (pow_pos (norm_pos_iff.mpr (hv ∘ congrArg WithLp.ofLp)) 2)).trans_eq (gg_c φ x (.toLp 2 v)).symm⟩
 /-- Uniform positive two-sided bounds on `φ` yield global uniform ellipticity of `φ² I_n`. -/
 theorem conformalMetric_isUniformlyElliptic {n : ℕ} {φ : EuclideanSpace ℝ (Fin n) → ℝ}
     {c₁ c₂ : ℝ} (hc₁ : 0 < c₁) (hc : c₁ ≤ c₂)
@@ -1182,8 +1182,8 @@ theorem conformal_deGiorgiPerimeter_le_hypersurfaceArea {n : ℕ} (hn : 2 ≤ n)
   obtain⟨x,j,q⟩:=mem_iUnion₂.mp hy
   have:=q.trans_le (single_le_sum (f:=fun i:s=>b i.1 y) (fun i _=>a i.1 y)
    (mem_univ ⟨x,j⟩))
-  rw[← sum_div,show D y=S y by simp[D,smoothTransition.one_of_one_le
-   (by linarith:1≤2*S y)],div_self (by linarith)]
+  dsimp only[u];rw[← Finset.sum_div,show D y=S y by simp[D,smoothTransition.one_of_one_le
+   (by linarith:1≤2*S y)]];dsimp only[S];exact div_self (by linarith)
  have hs {z} (p:z∈P):∃ i:s,z∈W i.1:=by_contra fun h=>by
   simpa[sum_eq_zero fun i _=>show u i z=0 by simp[u,gg_z fun q=>h ⟨i,bt i.1 q⟩]]
    using u1 (PG p)
@@ -1632,7 +1632,7 @@ private lemma b1_lw : ∀ d (g : Fin (d + 2) → (Fin (d + 1) → ℝ) → ℝ�
       ∏ k, ∫⁻ y, g k y
   | 0, g, C => by
       obtain ⟨P, E⟩ := b1_pa (1 : Fin 2); have B : Measurable fun t : ℝ => g 0 fun _ => t :=
-        (C 0).comp (measurable_pi_lambda _ fun _ => measurable_id)
+        (C 0).comp (measurable_pi_iff.mpr fun _ => measurable_id)
       rw [pow_one, ← P.lintegral_comp_emb E, lintegral_congr fun p : ℝ × (Fin 1 → ℝ) =>
         show _ = g 0 (fun _ => p.1) * g 1 p.2 by
           rw [Fin.prod_univ_two]; simp only [zero_add, Nat.cast_one, inv_one, ENNReal.rpow_one]
@@ -1649,11 +1649,11 @@ private lemma b1_lw : ∀ d (g : Fin (d + 2) → (Fin (d + 1) → ℝ) → ℝ�
       obtain ⟨M, F⟩ := b1_pa I; let G (j : Fin (m + 2)) z := ∫⁻ t, g j.castSucc (I.insertNth t z)
       have H (j) : Measurable (G j) := ((C _).comp F.measurable).lintegral_prod_left'
       rw [← P.lintegral_comp_emb E]; refine ((pow_le_pow_left' ((lintegral_prod_symm _
-        (Finset.measurable_prod _ fun k _ => ((C k).comp (measurable_pi_lambda _ fun _ =>
+        (Finset.measurable_prod _ fun k _ => ((C k).comp (measurable_pi_iff.mpr fun _ =>
           (measurable_pi_apply _).comp E.measurable)).pow_const _).aemeasurable).trans_le
         (lintegral_mono fun y : Fin (m + 2) → ℝ => show _ ≤ g L y ^ p⁻¹ *
           ∏ j, G j (j.removeNth y) ^ p⁻¹ from ?_)) _).trans (b1_hq m (C L) fun j => (H j).comp
-        (measurable_pi_lambda _ fun r => measurable_pi_apply (j.succAbove r)))).trans ?_
+        (measurable_pi_iff.mpr fun r => measurable_pi_apply (j.succAbove r)))).trans ?_
       · have A (j : Fin (m + 2)) : Measurable fun t => g j.castSucc (I.insertNth t
           (j.removeNth y)) := (C _).comp (F.measurable.comp (measurable_id.prodMk
           (measurable_const (a := j.removeNth y))))
@@ -5368,10 +5368,10 @@ private lemma singleWell_calibration_package {n : ℕ} (hn : 2 ≤ n) (W : WellS
     simp only [FP,wellPhiPt,c3E W];exact (c.inv₀ (rb d _ (X x)).1.ne').continuousWithinAt.pow n))
   ⟨(sl one_pos Sm Subset.rfl fun x K=>(ub one_pos x K).trans_eq (by rw [max_eq_right hM])).trans
    (((dL wp).mp a2).trans_eq (mul_comm _ _)),by
-   refine (le_of_eq ?_).trans (setIntegral_mono_set (fi Bh (oP B1))
-    (.of_forall fun x=>pN (f0 (oP B1) _ (X x)) n) (sS qI).eventuallyLE)
-   rw [setIntegral_congr_fun (sM (3/4)) fun x (u:R x<_)=>show FP Bh x^n=Bh^n from
-    congrArg (·^n) (if_pos u.le),setIntegral_const,smul_eq_mul,Bn,mul_div_cancel₀ _ VP.ne']⟩
+   refine (le_of_eq (Eq.trans (by rw [setIntegral_const,smul_eq_mul,Bn];exact (mul_div_cancel₀ _
+    VP.ne').symm : W.w*A=∫ x in S (3/4),Bh^n) (setIntegral_congr_fun (sM (3/4)) fun x (u:R x<_)=>
+    show FP Bh x^n=Bh^n from congrArg (·^n) (if_pos u.le)).symm)).trans (setIntegral_mono_set
+    (fi Bh (oP B1)) (.of_forall fun x=>pN (f0 (oP B1) _ (X x)) n) (sS qI).eventuallyLE)⟩
  have j:=oP BI.1;have cr:0<calChiIn z:=Real.smoothTransition.pos_of_pos (by linarith only [d0.2.2,
   dP])
  have MP:0<Ms:=div_pos M1 cr;have pS s (i:s∈Icc z (5/4)) t (e:t∈I):WR B s t≤Ms:= by
