@@ -1,0 +1,679 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\raggedbottom
+\addtolength{\textheight}{3pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\leandecl}[1]{\texttt{\detokenize{#1}}}
+
+\title[Topological Non-Uniqueness and Rigidity of Isoperimetric Hypersurfaces]{Topological Non-Uniqueness, Quantitative Calibration, and Complete Rigidity of Isoperimetric Hypersurfaces in Smooth Riemannian Metrics on Euclidean Space}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 53C20, 49Q20; Secondary 53A10, 57R40}
+\keywords{Isoperimetric hypersurface, topological non-uniqueness, conformal Riemannian metric, divergence calibration, Caccioppoli set, De Giorgi perimeter, quantitative isoperimetric stability, sphere products}
+
+\begin{document}
+
+\begin{abstract}
+We give a complete negative answer in every dimension $n \ge 2$ to the question posed on MathOverflow (question 477492, 2024) by Ali Taghavi, asking whether two isoperimetric hypersurfaces of equal $(n - 1)$-dimensional volume in $\mathbb{R}^n$ endowed with a smooth Riemannian metric must be homeomorphic, together with a sharp topological dichotomy between $n = 2$ and $n \ge 3$. For every $n \ge 3$, we construct an explicit smooth, globally uniformly elliptic (hence geodesically and metrically complete) conformal Riemannian metric $g = \varphi^2 g_{\mathrm{eucl}}$ on $\mathbb{R}^n$, equal to a constant multiple of the Euclidean metric outside a compact set, possessing two connected compact embedded smooth hypersurfaces $M \cong S^{n - 1}$ and $N \cong S^1 \times S^{n - 2}$ of the same $(n - 1)$-dimensional Riemannian volume $\ell > 0$ and the same enclosed $n$-dimensional Riemannian volume $A > 0$ that simultaneously maximize enclosed $n$-dimensional volume not only among all compact embedded smooth hypersurfaces of area at most $\ell$ (including disconnected and nested ones), but also among all bounded measurable Caccioppoli competitors of Riemannian De Giorgi perimeter at most $\ell$. Moreover, we prove a quantitative weighted $L^1$ isoperimetric stability inequality and complete smooth rigidity: $M$ and $N$ are the only compact embedded smooth isoperimetric minimizers of area at most $\ell$ up to literal point-set equality. In dimension $n = 2$, every connected compact embedded smooth $1$-manifold in $\mathbb{R}^2$ is homeomorphic to $S^1$, so no connected counterexample exists; dropping connectedness, our framework produces a complete conformal metric on $\mathbb{R}^2$ whose unique smooth isoperimetric minimizers are a connected circle $M \cong S^1$ and a disjoint two-circle cluster $N \cong S^1 \sqcup S^1$. More generally, for every $n \ge 3$ we construct a single complete conformal metric on $\mathbb{R}^n$ admitting $\lfloor (n + 1)/2 \rfloor$ pairwise non-homeomorphic connected smooth isoperimetric co-minimizers ($\Sigma_0 \cong S^{n - 1}$ together with $\Sigma_p \cong S^p \times S^{n - 1 - p}$ for $1 \le p \le \lfloor (n - 1)/2 \rfloor$), and for every $n \ge 2$ and $k \ge 2$ a single complete conformal metric admitting $k$ pairwise non-homeomorphic prime-weighted cluster co-minimizers with $1, p_1, \ldots, p_{k - 1}$ connected components, with complete rigidity in every case. The proof is a self-contained finite-parameter multi-well calibration argument requiring no compactness or singular-limit theorems.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+\subsection{The problem and geometric context}
+
+On August 23, 2024 (edited August 30, 2024), Ali Taghavi asked on MathOverflow \cite{Tag24} (\emph{``Is isoperimetric hypersurface unique up to homeomorphism?''}) whether there exists a smooth Riemannian metric $g$ on $\mathbb{R}^n$ admitting two non-homeomorphic compact embedded smooth hypersurfaces $M, N \subset \mathbb{R}^n$ of the same $(n - 1)$-dimensional volume $\ell > 0$ that simultaneously enclose the maximum possible $n$-dimensional volume among all compact embedded smooth hypersurfaces of $(n - 1)$-dimensional volume $\ell$. Throughout, a smooth Riemannian metric $g$ on $\mathbb{R}^n$ determines its intrinsic $n$-dimensional volume measure $d\mathrm{Vol}_g = \sqrt{\det g(x)}\,dx$ and, on every compact embedded smooth hypersurface $P \subset \mathbb{R}^n$ with Euclidean unit normal field $\nu$, its intrinsic $(n - 1)$-dimensional Riemannian volume
+
+\[
+\mathrm{Area}_g(P) = \int_P \sqrt{\det g(x) \cdot \langle \nu(x), g(x)^{-1} \nu(x) \rangle}\,d\mathcal{H}^{n - 1}(x) = \int_P \sqrt{\langle \nu(x), \mathrm{adj}(g(x))\,\nu(x) \rangle}\,d\mathcal{H}^{n - 1}(x),
+\]
+
+which coincides pointwise with the classical first-fundamental-form density $\sqrt{\det(\langle e_a, e_b \rangle_{g(x)})}$ for every Euclidean-orthonormal basis $(e_1, \ldots, e_{n - 1})$ of the tangent hyperplane $T_x P = \nu(x)^\perp$. A bounded open set $\Omega \subset \mathbb{R}^n$ is an \emph{enclosed complement region} of $P$ if $\partial \Omega = P$; when $P$ is connected (for instance $P \cong S^{n - 1}$ or $P \cong S^p \times S^{n - 1 - p}$ with $1 \le p \le n - 2$), Jordan--Brouwer separation implies that such a bounded region $\Omega$ is unique, while the definition $\partial \Omega = P$ equally accommodates disconnected multi-component clusters and nested annular regions without ambiguity.
+
+In homogeneous and symmetric ambient manifolds, isoperimetric transitions between distinct topological types are classical when the ambient manifold itself has nontrivial topology: for instance, in Riemannian products $S^1 \times \mathbb{R}^{n - 1}$, $S^1 \times \mathbb{H}^{n - 1}$, and spherical cylinders $S^1 \times S^{n - 1}$, Pedrosa and Ritore \cite{PR99} and Pedrosa \cite{Ped04} established exact transitions between spherical drops and tubular cylinders at a critical volume (see also the surveys and monographs of Howards, Hutchings, and Morgan \cite{HHM99}, Maggi \cite{Mag12}, and Ritore \cite{Rit23}). On rotationally symmetric surfaces and planes with radial density, Ritore \cite{Rit01}, Morgan, Hutchings, and Howards \cite{MHH00}, and Rosales, Canete, Bayle, and Morgan \cite{RCBM08} analyzed competition between centered circles, off-center circles, and pairs of circles. On general compact real-analytic Riemannian manifolds and non-compact manifolds of bounded geometry, Grimaldi and Pansu \cite{GP07}, Grimaldi, Nardulli, and Pansu \cite{GNP09a,GNP09b}, and Nardulli \cite{Nar14} studied generalized existence, semianalyticity of the isoperimetric profile, and the principle that smooth points of the profile restrict topology whereas corners arise from competing minimizers. Calibration methods for area minimization go back to Harvey and Lawson \cite{HL82} and paired calibrations to Lawlor and Morgan \cite{LM94}, while sharp quantitative $L^1$ isoperimetric stability in Euclidean space was established by Fusco, Maggi, and Pratelli \cite{FMP08}.
+
+On $\mathbb{R}^n$ itself, however, the ambient space is contractible, and standard indirect approaches to building non-homeomorphic isoperimetric co-minimizers run into three coupled analytic difficulties: (i) proving existence and $C^{1,\alpha}$ regularity of global isoperimetric minimizers on a non-compact manifold $(\mathbb{R}^n, g)$ without escape of mass to infinity; (ii) balancing the exact enclosed volumes of two wells of genuinely different topology (such as a sphere $S^{n - 1}$ and a product $S^p \times S^{n - 1 - p}$ whose Euclidean tubular Jacobian carries a non-constant angular factor $(R_0 + r \eta)^p$) while ruling out every mixed competitor that splits its perimeter across multiple wells or cuts across a high-density core; and (iii) identifying all equality cases up to literal point-set identity without relying on monotonicity formulas or Almgren--Allard regularity. In a comment on \cite{Tag24} dated August 23, 2024, Otis Chodosh sketched an informal two-dimensional heuristic comparing a single spherical bubble and a disconnected pair of half-sized spherical bubbles separated by thin necks via a singular limit argument, noting that making such a limit rigorous would require additional work. That heuristic is specific to disconnected competitors in dimension $2$, where connected non-uniqueness is impossible, and does not provide a closed-form finite-parameter proof or address connected isoperimetric hypersurfaces in dimensions $n \ge 3$.
+
+In this paper we resolve \cite{Tag24} in all dimensions $n \ge 2$, and prove far stronger connected, quantitative, Caccioppoli-class, and arbitrary-multiplicity theorems, by introducing a completely self-contained \textbf{zero-limit multi-well conformal calibration}. At a single finite volume parameter $A$, without any singular limit, geometric measure theory compactness theorem, or regularity theorem for minimizers, we construct a smooth globally bounded and strictly positive conformal factor $\varphi : \mathbb{R}^n \to (0, \infty)$ constant outside a compact ball and assemble a \emph{single} globally subunit compactly supported smooth vector field $Z \in C_c^\infty(\mathbb{R}^n, \mathbb{R}^n)$ that simultaneously calibrates every prescribed sphere or sphere-product well, penalizes radial displacement by a strict odd cubic gauge $\sigma(t) = t^3 / \sqrt{t^2 + 1}$, absorbs core minority defects via chained ball relative Poincare inequalities, and absorbs arbitrary unbounded-radius exterior competitors unconditionally via one-dimensional ray integration combined with the global Gagliardo--Nirenberg--Sobolev inequality.
+
+\subsection{Statement of main results}
+
+Let $g = \varphi^2 I_n$ denote a smooth conformal metric on $\mathbb{R}^n$ with $\varphi \in C^\infty(\mathbb{R}^n)$ satisfying $0 < c_1 \le \varphi(x) \le c_2 < \infty$ for all $x \in \mathbb{R}^n$ and $\varphi(x) = c_\infty > 0$ for $\|x\| \ge R$. For any measurable set $\Omega \subset \mathbb{R}^n$ and any open set $U \subset \mathbb{R}^n$, the Riemannian relative De Giorgi perimeter is
+
+\[
+\mathrm{Per}_g(\Omega; U) = \sup \left\{ \int_\Omega \mathrm{div}_{\mathrm{eucl}}(X)(x)\,dx : X \in C_c^\infty(U, \mathbb{R}^n),\ \langle X(x), g(x) X(x) \rangle \le \det g(x)\ \forall x \in \mathbb{R}^n \right\},
+\]
+
+and $\mathrm{Per}_g(\Omega) = \mathrm{Per}_g(\Omega; \mathbb{R}^n)$. Since $\det(\varphi^2 I_n) = \varphi^{2n}$ and $\langle X, g X \rangle = \varphi^2 \|X\|^2$, the subunit constraint reads $\|X(x)\| \le \varphi(x)^{n - 1}$, equivalently $\|\varphi^{1 - n} X\|_g \le 1$, and for $Y = \varphi^{-n} X$ one has $\mathrm{div}_g(Y)\,d\mathrm{Vol}_g = \mathrm{div}_{\mathrm{eucl}}(X)\,dx$ with $\|Y\|_g \le 1$. By the Riemannian Gauss--Green inequality (Proposition~2.2), every compact embedded smooth hypersurface $P$ enclosing a bounded open region $\Omega$ satisfies $\mathrm{Per}_g(\Omega) \le \mathrm{Area}_g(P)$, with equality if and only if $\Omega$ is regular open ($\Omega = \mathrm{int}(\overline{\Omega})$). In particular, a region maximizing $\mathrm{Vol}_g(\Omega)$ over all bounded measurable sets with $\mathrm{Per}_g(\Omega) \le \ell$ automatically maximizes $\mathrm{Vol}_g(\Omega)$ over all compact embedded smooth hypersurfaces with $\mathrm{Area}_g(P) \le \ell$ (and a fortiori with $\mathrm{Area}_g(P) = \ell$).
+
+Our first main theorem gives connected isoperimetric topological non-uniqueness, Caccioppoli optimality, quantitative weighted $L^1$ stability, and literal point-set uniqueness in every dimension $n \ge 3$.
+
+\begin{theorem}[Connected isoperimetric non-uniqueness and rigidity for $n \ge 3$]
+For every integer $n \ge 3$, there exist a smooth Riemannian metric $g = \varphi^2 I_n$ on $\mathbb{R}^n$, subsets $M, N, \Omega_M, \Omega_N \subset \mathbb{R}^n$, and constants $\ell, A > 0$ with the following properties:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item (Completeness and asymptotic flatness) The metric $g$ is smooth, globally uniformly elliptic ($c_1^2 \|v\|^2 \le \langle v, g(x) v \rangle \le c_2^2 \|v\|^2$ with $0 < c_1 \le c_2$), hence its induced Riemannian distance $d_g$ is globally bi-Lipschitz to the Euclidean metric and $(\mathbb{R}^n, d_g)$ is a complete metric space; moreover, $g(x) = c_\infty^2 I_n$ outside a compact ball (in our normalization $\ell = 1$ and $c_\infty = \sqrt{A}$).
+\item (Connected non-homeomorphic topologies and Jordan--Brouwer uniqueness) Both $M$ and $N$ are connected compact embedded smooth hypersurfaces with $M \cong S^{n - 1}$ and $N \cong S^1 \times S^{n - 2}$, so $M$ and $N$ are not homeomorphic. Moreover, $\Omega_M$ and $\Omega_N$ are the unique bounded open subsets of $\mathbb{R}^n$ with $\partial \Omega_M = M$ and $\partial \Omega_N = N$.
+\item (Smooth and Caccioppoli isoperimetricity) One has $\mathrm{Area}_g(M) = \mathrm{Area}_g(N) = \mathrm{Per}_g(\Omega_M) = \mathrm{Per}_g(\Omega_N) = \ell$ and $\mathrm{Vol}_g(\Omega_M) = \mathrm{Vol}_g(\Omega_N) = A$, and every bounded measurable set $\Omega \subset \mathbb{R}^n$ with $\mathrm{Per}_g(\Omega) \le \ell$ (hence every compact embedded smooth hypersurface $P$ with bounded region $\Omega$ and $\mathrm{Area}_g(P) \le \ell$) satisfies $\mathrm{Vol}_g(\Omega) \le A$.
+\item (Quantitative weighted $L^1$ stability) There exists a measurable weight $w : \mathbb{R}^n \to [0, \infty)$ with $w(x) > 0$ for Lebesgue-almost every $x \in \mathbb{R}^n$ such that every bounded measurable set $\Omega \subset \mathbb{R}^n$ with $\mathrm{Per}_g(\Omega) \le \ell$ satisfies
+\[
+\min \left( \int_{\Omega \triangle \Omega_M} w(x)\,dx,\ \int_{\Omega \triangle \Omega_N} w(x)\,dx \right) \le A - \mathrm{Vol}_g(\Omega).
+\]
+\item (Complete smooth and Caccioppoli rigidity) Every bounded measurable set $\Omega$ with $\mathrm{Per}_g(\Omega) \le \ell$ and $\mathrm{Vol}_g(\Omega) = A$ satisfies $\mathrm{Per}_g(\Omega) = \ell$ and differs from $\Omega_M$ or $\Omega_N$ by a Lebesgue null set. Consequently, every compact embedded smooth hypersurface $P$ with bounded region $\Omega$ satisfying $\mathrm{Area}_g(P) \le \ell$ and $\mathrm{Vol}_g(\Omega) = A$ satisfies literally $(P, \Omega) = (M, \Omega_M)$ or $(P, \Omega) = (N, \Omega_N)$.
+\end{enumerate}
+
+\end{theorem}
+
+Our second main theorem establishes the exact two-dimensional dichotomy: connected uniqueness holds unconditionally for every metric on $\mathbb{R}^2$, while disconnected isoperimetric non-uniqueness holds with the same global Caccioppoli optimality, quantitative stability, and literal point-set rigidity.
+
+\begin{theorem}[Sharp dimension-two isoperimetric dichotomy]
+In dimension $n = 2$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item (Connected topological uniqueness) Every connected compact embedded smooth hypersurface in $\mathbb{R}^2$ is homeomorphic to $S^1$; hence any two connected compact embedded smooth hypersurfaces in $\mathbb{R}^2$ (in particular, any two connected isoperimetric curves for any Riemannian metric on $\mathbb{R}^2$) are homeomorphic.
+\item (Disconnected isoperimetric non-uniqueness and rigidity) There exist a smooth, globally uniformly elliptic (hence complete), constant-outside-compact conformal metric $g$ on $\mathbb{R}^2$, compact embedded smooth $1$-manifolds $M \cong S^1$ (connected) and $N = N_1 \sqcup N_2$ (a disjoint union of two embedded circles $N_1 \cong N_2 \cong S^1$, hence not homeomorphic to $M$) with bounded regions $\Omega_M, \Omega_N$, and constants $\ell, A > 0$ such that $(M, \Omega_M)$ and $(N, \Omega_N)$ are simultaneously smooth-isoperimetric and Caccioppoli-isoperimetric of length $\ell$ and area $A$, satisfy quantitative weighted $L^1$ stability with an almost everywhere strictly positive weight $w$, and are the unique compact embedded smooth isoperimetric minimizers of length at most $\ell$ up to literal equality $(P, \Omega) = (M, \Omega_M)$ or $(P, \Omega) = (N, \Omega_N)$.
+\end{enumerate}
+
+\end{theorem}
+
+Combining Theorem~1.1 for $n \ge 3$ and Theorem~1.2(2) for $n = 2$ resolves MathOverflow question 477492 across all dimensions $n \ge 2$.
+
+\begin{corollary}[Resolution of MathOverflow 477492 in all dimensions $n \ge 2$]
+For every integer $n \ge 2$, $\mathbb{R}^n$ admits a smooth, globally uniformly elliptic (hence complete), constant-outside-compact Riemannian metric $g$ and two non-homeomorphic compact embedded smooth hypersurfaces $M, N$ (both connected whenever $n \ge 3$) with bounded complement regions $\Omega_M, \Omega_N$ and equal $(n - 1)$-volume $\ell > 0$ and enclosed $n$-volume $A > 0$ that maximize enclosed $n$-volume among all compact embedded smooth hypersurfaces of $(n - 1)$-volume at most $\ell$ and among all bounded Caccioppoli sets of De Giorgi perimeter at most $\ell$, and are the unique smooth minimizers up to literal point-set equality.
+\end{corollary}
+
+Our unified multi-well calibration engine yields two further classification-free multiplicity theorems: maximal sphere-product families of connected co-minimizers for $n \ge 3$, and arbitrarily large finite families of cluster co-minimizers in every dimension $n \ge 2$ (including $n = 2$ and $n = 3$).
+
+\begin{theorem}[Connected sphere-product co-minimizer family for $n \ge 3$]
+For every integer $n \ge 3$, setting $K = \lfloor (n + 1)/2 \rfloor = 1 + \lfloor (n - 1)/2 \rfloor \ge 2$, there exists a single smooth, globally uniformly elliptic, constant-outside-compact conformal metric $g$ on $\mathbb{R}^n$ with constants $\ell, A > 0$ and $K$ connected compact embedded smooth hypersurfaces $\Sigma_0, \Sigma_1, \ldots, \Sigma_{K - 1}$ with unique bounded complement regions $\Omega_0, \Omega_1, \ldots, \Omega_{K - 1}$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item $\Sigma_0 \cong S^{n - 1}$, and $\Sigma_p \cong S^p \times S^{n - 1 - p}$ for each $1 \le p \le K - 1 = \lfloor (n - 1)/2 \rfloor$; all $K$ hypersurfaces $\Sigma_0, \ldots, \Sigma_{K - 1}$ are connected and pairwise non-homeomorphic.
+\item Every $(\Sigma_j, \Omega_j)$ is simultaneously smooth-isoperimetric and Caccioppoli-isoperimetric of $(n - 1)$-volume $\ell$ and enclosed $n$-volume $A$.
+\item Every $(\Sigma_j, \Omega_j)$ resides in a smooth tubular foliation $\{\Sigma_{j, r}\}_{r \in [15/16, 17/16]}$ satisfying the constant-mean-curvature first-variation identity $\left.\frac{d}{dr}\right|_{r = 1}(\mathrm{Area}_g(\Sigma_{j, r}) - \Lambda\,\mathrm{Vol}_g(\Omega_{j, r})) = 0$ with common Lagrange multiplier $\Lambda = \frac{8}{7 A}$ and strict quadratic second-variation stability $(\mathrm{Area}_g(\Sigma_{j, r}) - \ell) - \Lambda(\mathrm{Vol}_g(\Omega_{j, r}) - A) \ge 2 \ell (r - 1)^2$ for all $r \in [15/16, 17/16]$.
+\item Every compact embedded smooth hypersurface $P$ with bounded region $\Omega$ satisfying $\mathrm{Area}_g(P) \le \ell$ and $\mathrm{Vol}_g(\Omega) = A$ satisfies $(P, \Omega) = (\Sigma_j, \Omega_j)$ for some $j \in \{0, \ldots, K - 1\}$.
+\end{enumerate}
+
+\end{theorem}
+
+\begin{theorem}[Arbitrary finite multiplicity of co-minimizers for all $n \ge 2$]
+For all integers $n \ge 2$ and $k \ge 2$, let $p_1 < p_2 < \ldots < p_{k - 1}$ denote the first $k - 1$ prime numbers. There exists a single smooth, globally uniformly elliptic, constant-outside-compact conformal metric $g$ on $\mathbb{R}^n$ with constants $\ell, A > 0$ and $k$ pairwise non-homeomorphic compact embedded smooth hypersurfaces $M_0, M_1, \ldots, M_{k - 1}$ (where $M_0 \cong S^{n - 1}$ has $1$ connected component and, for $1 \le j \le k - 1$, $M_j$ is a disjoint union of $p_j$ embedded spheres $S^{n - 1}$, hence has exactly $p_j$ connected components) with bounded complement regions $\Omega_0, \ldots, \Omega_{k - 1}$ that are simultaneously smooth-isoperimetric and Caccioppoli-isoperimetric of $(n - 1)$-volume $\ell$ and enclosed $n$-volume $A$, and exhaust all compact embedded smooth isoperimetric minimizers of $(n - 1)$-volume at most $\ell$ up to literal equality $(P, \Omega) = (M_j, \Omega_j)$.
+\end{theorem}
+
+\subsection{Architecture and key mechanisms of the proof}
+
+The entire argument rests on five coordinated ingredients, each developed from first principles.
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item \textbf{Angularly compensated conformal necks.} Each well $i \in \{0, \ldots, m - 1\}$, centered at $c_i = (20 i)\,e_0 \in \mathbb{R}^n$ and carrying target area weight $w_i \in (0, 1]$, is modeled either on the Euclidean distance $\rho_i(x) = \|x - c_i\|$ (giving $\{\rho_i = 1\} \cong S^{n - 1}$, with polar Jacobian $J_i(r, \eta) = r^{n - 1}$) or, when $1 \le p_i \le n - 2$, on the toroidal tube radius
+\[
+\rho_i(x) = \sqrt{(\|u\| - R_0)^2 + \|v\|^2}, \qquad R_0 = 3, \qquad x - c_i = (u, v) \in \mathbb{R}^{p_i + 1} \times \mathbb{R}^{q_i + 1},
+\]
+where $q_i = n - 1 - p_i \ge 1$ and $\eta_i(x) = (\|u\| - R_0)/\rho_i(x) \in [-1, 1]$ (giving $\{\rho_i = 1\} \cong S^{p_i} \times S^{q_i}$, with polar Jacobian $J_i(r, \eta) = (R_0 + r \eta)^{p_i} r^{q_i}$). Notice that a purely $\rho_i$-radial conformal factor fails the constant-mean-curvature condition on a torus because $\partial_r \log J_i(1, \eta) = \frac{p_i \eta}{R_0 + \eta} + q_i$ depends on $\eta$. Instead, setting $a_{0, i} = w_i / |\Theta_i|$ (where $|\Theta_i| = \omega_{n - 1}$ for a sphere well and $|\Theta_i| = \omega_{p_i} \omega_{q_i}$ for a product well, with $\omega_d = \mathcal{H}^d(S^d)$) and $\psi_{0, i}(\eta) = (a_{0, i} / J_i(1, \eta))^{1/(n - 1)}$, we prescribe the exact conformal area density on the neck $r \in [7/8, 5/4]$ as
+\[
+a_{\mathrm{neck}, i}(r, \eta) = a_{0, i}\bigl(1 + \Lambda \psi_{0, i}(\eta)(r - 1) + 4 (r - 1)^2\bigr), \qquad \varphi_{\mathrm{neck}, i}(r, \eta) = \left(\frac{a_{\mathrm{neck}, i}(r, \eta)}{J_i(r, \eta)}\right)^{1/(n - 1)},
+\]
+with the universal Lagrange multiplier $\Lambda = \frac{8}{7 A}$ (corresponding to safety margin $\tau = 1/8$ in $\Lambda = \frac{1}{(1 - \tau) A}$). Then $\varphi_{\mathrm{neck}, i}(1, \eta)^n J_i(1, \eta) = a_{0, i} \psi_{0, i}(\eta)$ matches $\partial_r a_{\mathrm{neck}, i}(1, \eta) / \Lambda$ pointwise in every angular direction $\eta$, while the quadratic barrier $4 a_{0, i} (r - 1)^2$ makes the shell strictly sub-calibrating for all $r \ne 1$ with margin bounded uniformly independent of $A$.
+\item \textbf{Harmonic-mean three-zone gluing with tiny inner-transition integral.} To store total volume $w_i A$ inside $\{\rho_i < 1\}$ without flooding the calibration flux across the inner transition, we glue a constant core plateau $\varphi = B_i$ on $\{\rho_i \le 3/4\}$ to $\varphi_{\mathrm{neck}, i}$ on $[7/8, 5/4]$ and to a large flat exterior plateau $\varphi = \sqrt{A}$ on $\{\rho_i \ge 4/3\}$ via smooth harmonic interpolation:
+\[
+\varphi_i(r, \eta)^{-1} = \frac{1 - \chi_{\mathrm{in}}(r)}{B_i} + \frac{\chi_{\mathrm{in}}(r)(1 - \chi_{\mathrm{out}}(r))}{\varphi_{\mathrm{neck}, i}(r, \eta)} + \frac{\chi_{\mathrm{out}}(r)}{\sqrt{A}}.
+\]
+Because $\chi_{\mathrm{in}}(r) > 0$ immediately for $r > 3/4$, $\varphi_i(r, \eta) \le M_{\mathrm{nk}, i} / \chi_{\mathrm{in}}(3/4 + \delta_s)$ is bounded \emph{independently of $A$ and $B_i$} on $[3/4 + \delta_s, 7/8]$, while on $[3/4 - \delta_s, 3/4 + \delta_s]$ one has $\Lambda B_i^n \le \frac{8 w_i}{7 \mathrm{vol}(K_{i, 3/4})} = O(1)$, so choosing $\delta_s > 0$ small first and $A$ large second makes the entire inner transition mass $\Lambda \int_{r_{\mathrm{in}, i}}^{7/8} \varphi_i^n J_i\,ds$ arbitrarily small (where $r_{\mathrm{in}, i} = 3/4 - \delta_s \in (11/16, 3/4)$). By contrast, linear interpolation $(1 - \chi_{\mathrm{in}}) B_i + \chi_{\mathrm{in}} \varphi_{\mathrm{neck}, i}$ would give $\Lambda \int_{3/4}^{7/8} (1 - \chi_{\mathrm{in}})^n B_i^n J_i\,ds = \Theta(1)$, spoiling inactive-well sub-calibration.
+\item \textbf{Active/inactive field switching and single-field global $C_c^\infty$ combination.} Given \emph{any} bounded measurable competitor $\Omega$ with $\mathrm{Per}_g(\Omega) \le 1$, we declare well $i$ \emph{active} ($i \in S$) if $\mathrm{vol}(\Omega \cap K_i) > \frac{1}{2} \mathrm{vol}(K_i)$ (where $K_i = \{\rho_i < r_{\mathrm{in}, i}\}$) and \emph{inactive} ($i \notin S$) otherwise. Active wells receive the inward-flux calibration density $u_i(r, \eta) = a_{0, i} + \Lambda \int_1^r (1 + \sigma(s - 1)) \varphi_i^n J_i\,ds$ (with strict bulk stability defect $\sigma(s - 1) = (s - 1)^3 / \sqrt{(s - 1)^2 + 1}$), while inactive wells receive the doubled zero-core-flux density $u_i^0(r, \eta) = 2 \Lambda \int_{r_{\mathrm{in}, i}}^r \varphi_i^n J_i\,ds$ (extended smoothly by zero below $r_{\mathrm{in}, i}$ via a smooth weight vanishing on $(-\infty, r_{\mathrm{in}, i}]$ and nondecreasing into $[0, 2]$). Cutting off smoothly on the fixed collars $(21/32, 11/16) \subset K_i$ and $(4/3, 17/12) \subset E_{\mathrm{ext}} = \{\forall j,\ \rho_j > 4/3\}$ produces fixed smooth fields $Z_i \in C_c^\infty(\mathbb{R}^n, \mathbb{R}^n)$ with $\|Z_i\| \le \frac{1}{2} \varphi^{n - 1}$ on every core $\{\rho_i < 3/4\}$ and on $E_{\mathrm{ext}}$, leaving a full $\frac{1}{2}$ perimeter budget on each core and on $E_{\mathrm{ext}}$ to add near-optimal relative-perimeter test fields into \emph{one} globally subunit field $Z_{\mathrm{tot}} \in C_c^\infty(\mathbb{R}^n, \mathbb{R}^n)$. No BV trace theorem or coarea formula is ever needed.
+\item \textbf{Unconditional exterior absorption without prior volume bounds.} Because every well center $c_i = (20 i)\,e_0$ has vanishing last coordinate $x_{n - 1} = 0$ and $\rho_i(x)$ is nondecreasing in $|x_{n - 1}|$, the exterior $E_{\mathrm{ext}}$ is outward-closed along the $x_{n - 1}$-axis. One-dimensional ray integration gives $\mathrm{vol}(\Omega \cap E_{\mathrm{ext}} \cap \{|x_{n - 1}| < 5\}) \le 5\,\mathrm{Per}_{\mathrm{eucl}}(\Omega; E_{\mathrm{ext}})$ unconditionally, while multiplying a smooth approximation of $\mathbf{1}_\Omega$ by a smooth cutoff $\eta_{\mathrm{far}}$ vanishing on $\{\rho_i \le 65/48\}$ and equal to $1$ on $E_{\mathrm{far}} = \{\forall i,\ \rho_i > 17/12\}$ feeds the global Gagliardo--Nirenberg inequality (proved via Loomis--Whitney \cite{LW49}) to yield $\mathrm{vol}(\Omega \cap E_{\mathrm{far}}) \le \bigl((1 + 5 G_{\mathrm{far}})\,\mathrm{Per}_{\mathrm{eucl}}(\Omega; E_{\mathrm{ext}})\bigr)^{n/(n - 1)}$. Since $\mathrm{Per}_{\mathrm{eucl}}(\Omega; E_{\mathrm{ext}}) \le A^{-(n - 1)/2} \mathrm{Per}_g(\Omega; E_{\mathrm{ext}}) \le A^{-(n - 1)/2}$, for every $n \ge 2$ the nonlinear exponent gives $\Lambda \int_{\Omega \cap E_{\mathrm{far}}} \varphi^n = O(A^{-1})\,\mathrm{Per}_g(\Omega; E_{\mathrm{ext}})$, absorbing both the outer collar error and the entire exterior volume into $\frac{1}{4}\,\mathrm{Per}_g(\Omega; E_{\mathrm{ext}})$ without assuming any prior bound on $\mathrm{Vol}_g(\Omega)$ or $\mathrm{diam}(\Omega)$.
+\item \textbf{Elementary homotopy separation of sphere products and prime-weighted subset-sum rigidity.} To distinguish $S^{n - 1}$ and $S^p \times S^{n - 1 - p}$ ($1 \le p \le \lfloor (n - 1)/2 \rfloor$) up to homeomorphism without algebraic topology machinery, we combine smooth approximation and Sard-free measure-zero avoidance of $S^m$ by Lipschitz maps from $S^k$ ($k < m$) with Milnor's analytic proof of Brouwer's no-retraction theorem \cite{Mil78} confirming that $\mathrm{id}_{S^k}$ is essential for every $k \ge 1$. For Theorem~1.5, the Chinese-remainder-type weight vector $(1, \frac{1}{p_1}, \ldots, \frac{1}{p_1}, \ldots, \frac{1}{p_{k - 1}}, \ldots, \frac{1}{p_{k - 1}})$ of length $m = 1 + \sum_{j = 1}^{k - 1} p_j$ has the property that a subset sum equals $1$ if and only if it selects either the single weight-$1$ well or all $p_j$ wells of weight $1/p_j$ for a unique $j$, isolating exactly $k$ unit-weight clusters among all $2^m$ subsets.
+\end{enumerate}
+
+\section{Riemannian Geometry, De Giorgi Perimeter, and Sobolev--Poincare Inequalities}
+
+\subsection{Intrinsic hypersurface area, completeness, and the Gauss--Green inequality}
+
+Let $n \ge 1$ and let $g : \mathbb{R}^n \to \mathrm{Sym}_n^+(\mathbb{R})$ be a smooth Riemannian metric (\leandecl{IsSmoothRiemannianMetric}). A subset $P \subset \mathbb{R}^n$ is a \emph{compact embedded smooth hypersurface} (\leandecl{IsCompactEmbeddedHypersurface}) if $P$ is nonempty and compact and for every $x \in P$ there exist an open neighborhood $U \ni x$ and $f \in C^\infty(U, \mathbb{R})$ with $df_x \ne 0$ and $U \cap P = \{y \in U : f(y) = 0\}$. By the Riesz representation of $df_x$, a Euclidean unit normal $\nu \in S^{n - 1}$ exists at every $x \in P$ and is unique up to sign (\leandecl{exists_isUnitNormalAt_of_hypersurface}, \leandecl{isUnitNormalAt_eq_or_eq_neg}).
+
+\begin{lemma}[Equivalence of cofactor and intrinsic Gram-determinant area densities]
+Let $n \ge 1$, let $g(x)$ be symmetric positive-definite, let $\nu \in S^{n - 1}$, and let $(e_1, \ldots, e_{n - 1})$ be any Euclidean-orthonormal family in $\mathbb{R}^n$ orthogonal to $\nu$. Then the $(n - 1) \times (n - 1)$ induced metric matrix $G_{a b} = \langle e_a, g(x) e_b \rangle$ satisfies
+\[
+\det G = \langle \nu, \mathrm{adj}(g(x))\,\nu \rangle = \det g(x) \cdot \langle \nu, g(x)^{-1} \nu \rangle.
+\]
+In particular, for a conformal metric $g = \varphi^2 I_n$ with $\varphi > 0$, one has $\sqrt{\det G} = \varphi(x)^{n - 1}$ for every $x \in P$, $\mathrm{Area}_g(P) = \int_P \varphi^{n - 1}\,d\mathcal{H}^{n - 1}$, and $\mathrm{Vol}_g(\Omega) = \int_\Omega \varphi^n\,dx$.
+\end{lemma}
+
+\begin{proof}
+Form the orthogonal $n \times n$ matrix $Q = [\nu \mid e_1 \mid \ldots \mid e_{n - 1}] \in O(n)$ and set $A = Q^{\mathsf{T}} g(x) Q$. Since $Q^{\mathsf{T}} Q = I_n$, we have $\det A = \det g(x) > 0$, $A^{-1} = Q^{\mathsf{T}} g(x)^{-1} Q$, and $\mathrm{adj}(A) = (\det A) A^{-1} = Q^{\mathsf{T}} \mathrm{adj}(g(x)) Q$. The lower-right $(n - 1) \times (n - 1)$ principal submatrix of $A$ is precisely $G$, so by definition of the adjugate matrix its $(0, 0)$ cofactor equals $\det G = \mathrm{adj}(A)_{0, 0} = e_0^{\mathsf{T}} Q^{\mathsf{T}} \mathrm{adj}(g(x)) Q e_0 = \langle \nu, \mathrm{adj}(g(x))\,\nu \rangle = \det g(x)\,\langle \nu, g(x)^{-1} \nu \rangle$. When $g(x) = \varphi(x)^2 I_n$, $\mathrm{adj}(\varphi^2 I_n) = \varphi^{2(n - 1)} I_n$, so $\sqrt{\langle \nu, \mathrm{adj}(g(x))\,\nu \rangle} = \varphi(x)^{n - 1}$ since $\|\nu\| = 1$ and $\varphi(x) > 0$.
+\end{proof}
+
+For $C^1$ curves $\gamma : \mathbb{R} \to \mathbb{R}^n$, defining $L_g(\gamma) = \int_0^1 \sqrt{\langle \gamma'(t), g(\gamma(t)) \gamma'(t) \rangle}\,dt$ and $d_g(x, y) = \inf \{L_g(\gamma) : \gamma \in C^1(\mathbb{R}, \mathbb{R}^n),\ \gamma(0) = x,\ \gamma(1) = y\}$, uniform ellipticity $c_1^2 \|v\|^2 \le \langle v, g(x) v \rangle \le c_2^2 \|v\|^2$ immediately yields $c_1 \|x - y\| \le d_g(x, y) \le c_2 \|x - y\|$ (the upper bound by the straight segment, the lower bound by the fundamental theorem of calculus on $t \mapsto \langle \gamma(t) - x, (y - x)/\|y - x\| \rangle$), so $(\mathbb{R}^n, d_g)$ is a complete metric space (\leandecl{riemannianDist_biLipschitz_and_complete}).
+
+We next record the conformal Gauss--Green comparison between De Giorgi perimeter and hypersurface area and its regular-open equality characterization, together with local finite-additivity and regular-open null-difference rigidity.
+
+\begin{proposition}[Conformal De Giorgi perimeter, Gauss--Green inequality, and regular-open rigidity]
+Let $n \ge 2$ and let $g = \varphi^2 I_n$ with $\varphi \in C^\infty(\mathbb{R}^n)$ strictly positive.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item (Disjoint open superadditivity and conformal lower bound) For any measurable $\Omega \subset \mathbb{R}^n$ and pairwise disjoint open sets $U_0, \ldots, U_{k - 1} \subset U$, $\sum_{j = 0}^{k - 1} \mathrm{Per}_g(\Omega; U_j) \le \mathrm{Per}_g(\Omega; U)$. If $\varphi(x) \ge c > 0$ on an open set $U$, then $\mathrm{Per}_g(\Omega; U) \ge c^{n - 1} \mathrm{Per}_{\mathrm{eucl}}(\Omega; U)$.
+\item (Gauss--Green comparison and regular-open equality) For every compact embedded smooth hypersurface $P \subset \mathbb{R}^n$ and every bounded open set $\Omega$ with $\partial \Omega = P$, one has $\mathcal{L}^n(P) = 0$, $\mathrm{Area}_g(P) < \infty$, and $\mathrm{Per}_g(\Omega) \le \mathrm{Area}_g(P)$, with equality $\mathrm{Per}_g(\Omega) = \mathrm{Area}_g(P)$ if and only if $\Omega = \mathrm{int}(\overline{\Omega})$.
+\item (Regular-open null-difference promotion) If $\Omega_1, \Omega_2 \subset \mathbb{R}^n$ are regular-open sets ($\Omega_i = \mathrm{int}(\overline{\Omega_i})$) satisfying $\mathcal{L}^n(\Omega_1 \triangle \Omega_2) = 0$, then literally $\Omega_1 = \Omega_2$ and $\partial \Omega_1 = \partial \Omega_2$.
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+Part (1) follows by summing independent compactly supported subunit test fields $X_j \in C_c^\infty(U_j, \mathbb{R}^n)$ (whose supports are pairwise disjoint) and by scaling Euclidean subunit fields by $c^{n - 1}$.
+
+For (2), around each $x_0 \in P$ choose a local defining function $f \in C^\infty(U, \mathbb{R})$ with $df_{x_0} \ne 0$. After an orthogonal coordinate rotation mapping $\nabla f(x_0)/\|\nabla f(x_0)\|$ to $e_{n - 1}$, the implicit function theorem represents $P$ in a small cylinder $B' \times (a, b) \subset \mathbb{R}^{n - 1} \times \mathbb{R}$ as the smooth graph $y_{n - 1} = h(y')$ of some $h \in C^\infty(B', (a, b))$. In particular, the subgraph $V_- = \{y_{n - 1} < h(y')\}$ and supergraph $V_+ = \{y_{n - 1} > h(y')\}$ are connected open halves disjoint from $P = \partial \Omega$, so on each half either $\Omega$ contains the half or is disjoint from it:
+
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Transverse chart}: $\Omega$ contains one half (say $V_-$) and avoids $V_+$, so $x_0 \in \mathrm{int}(\overline{\Omega})$ fails and $x_0 \in \partial(\overline{\Omega})$. By Fubini's theorem and one-dimensional integration by parts against any $X \in C_c^\infty(B' \times (a, b), \mathbb{R}^n)$ with $\|X\| \le \varphi^{n - 1}$,
+\[
+\begin{aligned}\int_{V_-} \mathrm{div}_{\mathrm{eucl}}(X)\,dy &= \int_{B'} \bigl(X_{n - 1}(y', h(y')) - \langle \nabla' h(y'), X'(y', h(y')) \rangle\bigr)\,dy' \\ &= \int_{B'} \langle X, \nu_{\mathrm{out}} \rangle \sqrt{1 + \|\nabla' h\|^2}\,dy',\end{aligned}
+\]
+where $\nu_{\mathrm{out}} = (1 + \|\nabla' h\|^2)^{-1/2}(-\nabla' h, 1)$ is the outward unit normal and the surface area element satisfies $(1 + \|\nabla' h(y')\|^2)^{1/2}\,dy' = d\mathcal{H}^{n - 1}\lfloor_P$ by the standard graph area formula. Cauchy--Schwarz therefore gives $\int_\Omega \mathrm{div}_{\mathrm{eucl}}(X)\,dy \le \int_{P \cap (B' \times (a, b))} \varphi^{n - 1}\,d\mathcal{H}^{n - 1}$.
+\item \emph{Slit chart}: $\Omega$ contains \emph{both} $V_-$ and $V_+$ (the fourth case, disjoint from both, contradicts $x_0 \in \partial \Omega$), so $x_0 \in \mathrm{int}(\overline{\Omega}) \setminus \Omega$. Because $\mathcal{L}^n(P) = 0$, $\int_{\Omega \cap (B' \times (a, b))} \mathrm{div}_{\mathrm{eucl}}(X) = \int_{B' \times (a, b)} \mathrm{div}_{\mathrm{eucl}}(X) = 0$.
+\end{itemize}
+
+Covering compact $P$ by finitely many such graph charts and choosing a subordinate smooth partition of unity $\{\psi_\alpha\}$ gives $\int_\Omega \mathrm{div}_{\mathrm{eucl}}(X) = \sum_\alpha \int_\Omega \mathrm{div}_{\mathrm{eucl}}(\psi_\alpha X) \le \int_{P_{\mathrm{tr}}} \varphi^{n - 1}\,d\mathcal{H}^{n - 1} \le \mathrm{Area}_g(P)$, where $P_{\mathrm{tr}} \subset P$ is the open union of transverse chart slices. If $\Omega \ne \mathrm{int}(\overline{\Omega})$, then the open slit locus $P_{\mathrm{sl}} = P \setminus P_{\mathrm{tr}}$ is nonempty, so $\int_{P_{\mathrm{sl}}} \varphi^{n - 1}\,d\mathcal{H}^{n - 1} > 0$ and $\mathrm{Per}_g(\Omega) \le \mathrm{Area}_g(P) - \int_{P_{\mathrm{sl}}} \varphi^{n - 1}\,d\mathcal{H}^{n - 1} < \mathrm{Area}_g(P)$. Conversely, if $\Omega = \mathrm{int}(\overline{\Omega})$, then $P_{\mathrm{sl}} = \emptyset$, the outward unit normal $\nu_{\mathrm{out}}$ extends smoothly across a tubular neighborhood of $P$, and testing against $X_\varepsilon = \chi_\varepsilon \varphi^{n - 1} \nu_{\mathrm{out}}$ with $\chi_\varepsilon \in C_c^\infty$ supported in an $\varepsilon$-neighborhood of $P$ yields $\mathrm{Per}_g(\Omega) \ge \mathrm{Area}_g(P)$.
+
+For (3), if $x \in \Omega_1 \setminus \overline{\Omega_2}$, then the nonempty open set $\Omega_1 \setminus \overline{\Omega_2} \subset \Omega_1 \setminus \Omega_2$ has strictly positive Lebesgue measure, contradicting $\mathcal{L}^n(\Omega_1 \triangle \Omega_2) = 0$. Hence $\Omega_1 \subset \overline{\Omega_2}$, so $\overline{\Omega_1} \subset \overline{\Omega_2}$ and, taking interiors, $\Omega_1 = \mathrm{int}(\overline{\Omega_1}) \subset \mathrm{int}(\overline{\Omega_2}) = \Omega_2$; by symmetry $\Omega_1 = \Omega_2$ and $\partial \Omega_1 = \partial \Omega_2$.
+\end{proof}
+
+\subsection{Mollification, Gagliardo--Nirenberg--Sobolev, and relative Poincare bounds}
+
+To avoid any unformalized BV compactness or coarea machinery, we collect four quantitative Euclidean perimeter inequalities, all derived directly from smooth convolution and Fubini's theorem.
+
+\begin{proposition}[Smooth approximation, Gagliardo--Nirenberg, chained-ball Poincare, and exterior ray inequalities]
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textup{(Smooth interior approximation)} Let $n \ge 1$, let $\Omega \subset \mathbb{R}^n$ be measurable, let $U \subset \mathbb{R}^n$ be open, let $K \subset U$ be compact, and let $V$ be open with $K \subset V$, $\overline{V}$ compact, and $\overline{V} \subset U$. If $\mathrm{Per}_{\mathrm{eucl}}(\Omega; U) \le P_0 < \infty$, then for every $\varepsilon > 0$ there exists a smooth function $u \in C^\infty(\mathbb{R}^n, [0, 1])$ satisfying $\int_K |u - \mathbf{1}_\Omega|\,dx < \varepsilon$ and $\int_V \|\nabla u\|\,dx \le P_0 + \varepsilon$.
+\item (Global Gagliardo--Nirenberg inequality) For every $n \ge 2$ and every $w \in C_c^\infty(\mathbb{R}^n, \mathbb{R})$,
+\[
+\left(\int_{\mathbb{R}^n} |w(x)|^{n/(n - 1)}\,dx\right)^{(n - 1)/n} \le \int_{\mathbb{R}^n} \|\nabla w(x)\|\,dx.
+\]
+In particular, every bounded measurable $\Omega \subset \mathbb{R}^n$ satisfies $\mathcal{L}^n(\Omega)^{(n - 1)/n} \le \mathrm{Per}_{\mathrm{eucl}}(\Omega)$.
+\item (Ball and chained-ball relative Poincare inequalities) For every $n \ge 1$, there exists $C_B(n) > 0$ such that for every ball $B(x_0, r)$ ($r > 0$) and measurable $\Omega \subset \mathbb{R}^n$ with $\mathrm{Per}_{\mathrm{eucl}}(\Omega; B(x_0, r)) \le P_0$, one has $\min(\mathcal{L}^n(\Omega \cap B(x_0, r)), \mathcal{L}^n(B(x_0, r) \setminus \Omega)) \le C_B(n)\,r\,P_0$. More generally, if $B_j = B(x_j, r_j)$ ($0 \le j \le L - 1$, $L \ge 1$) is a finite family of open balls in an open set $U$ such that for every $j \ge 1$ there exists $i < j$ with $\mathcal{L}^n(B_i \cap B_j) \ge \alpha > 0$, then setting $W = \bigcup_{j = 0}^{L - 1} B_j$ there exists $C_{\mathrm{ch}} > 0$ (depending only on $n, L, \{x_j, r_j\}, \alpha$) such that $\min(\mathcal{L}^n(\Omega \cap W), \mathcal{L}^n(W \setminus \Omega)) \le C_{\mathrm{ch}}\,P_0$ whenever $\mathrm{Per}_{\mathrm{eucl}}(\Omega; U) \le P_0$.
+\item (Unconditional exterior ray inequality) Let $n \ge 1$, $i_0 \in \{0, \ldots, n - 1\}$, $H > 0$, and let $E \subset \mathbb{R}^n$ be an open set that is outward-closed in coordinate $i_0$: whenever $x \in E$ and $t \ge 1$, replacing $x_{i_0}$ by $t x_{i_0}$ stays in $E$ (and if $x_{i_0} = 0$ and $x \in E$, replacing $x_{i_0}$ by any $s \in \mathbb{R}$ stays in $E$). Then every bounded measurable $\Omega \subset \mathbb{R}^n$ with $\mathrm{Per}_{\mathrm{eucl}}(\Omega; E) \le P_0$ satisfies
+\[
+\mathcal{L}^n\bigl(\Omega \cap E \cap \{x \in \mathbb{R}^n : |x_{i_0}| < H\}\bigr) \le H\,P_0.
+\]
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+(1) Choose a radial mollifier $\rho_\delta \in C_c^\infty(B(0, \delta), [0, \infty))$ with $\int \rho_\delta = 1$ and $0 < \delta < \mathrm{dist}(\overline{V}, U^c)$, and set $u_\delta = \rho_\delta * \mathbf{1}_\Omega$. Then $u_\delta \in C^\infty(\mathbb{R}^n, [0, 1])$, $u_\delta \to \mathbf{1}_\Omega$ in $L^1(K)$ as $\delta \to 0^+$, and for every $Y \in C_c^\infty(V, \mathbb{R}^n)$ with $\|Y\| \le 1$, Fubini and integration by parts give $-\int \langle \nabla u_\delta, Y \rangle = \int u_\delta\,\mathrm{div}(Y) = \int_\Omega \mathrm{div}(\rho_\delta * Y) \le P_0$ since $\rho_\delta * Y \in C_c^\infty(U, \mathbb{R}^n)$ has $\|\rho_\delta * Y\| \le 1$; choosing $Y = \chi\,(\nabla u_\delta)/\sqrt{\|\nabla u_\delta\|^2 + \eta^2}$ gives $\int_V \|\nabla u_\delta\| \le P_0$.
+
+(2) For each coordinate $i \in \{0, \ldots, n - 1\}$, let $\pi_i : \mathbb{R}^n \to \mathbb{R}^{n - 1}$ drop coordinate $i$, and define $g_i(x') = \frac{1}{2} \int_{\mathbb{R}} |\partial_i w(x', t)|\,dt$. Since $w$ has compact support, integrating $\partial_i w$ from $-\infty$ to $x_i$ and from $x_i$ to $+\infty$ and averaging yields $|w(x)| \le g_i(\pi_i(x))$, hence $|w(x)|^{n/(n - 1)} \le \prod_{i = 0}^{n - 1} g_i(\pi_i(x))^{1/(n - 1)}$. Applying the Loomis--Whitney inequality \cite{LW49} (proved by induction on $n$ via generalized Holder's inequality along one coordinate at a time) yields
+\[
+\int_{\mathbb{R}^n} |w|^{n/(n - 1)}\,dx \le \prod_{i = 0}^{n - 1} \left(\int_{\mathbb{R}^{n - 1}} g_i(x')\,dx'\right)^{1/(n - 1)} = \prod_{i = 0}^{n - 1} \left(\frac{1}{2} \int_{\mathbb{R}^n} |\partial_i w|\,dx\right)^{1/(n - 1)}.
+\]
+By the arithmetic-geometric mean inequality and $|\partial_i w| \le \|\nabla w\|$, the right-hand side is at most $\left(\frac{1}{2 n} \sum_{i = 0}^{n - 1} \int_{\mathbb{R}^n} |\partial_i w|\,dx\right)^{n/(n - 1)} \le \left(\frac{1}{2} \int_{\mathbb{R}^n} \|\nabla w\|\,dx\right)^{n/(n - 1)} \le \left(\int_{\mathbb{R}^n} \|\nabla w\|\,dx\right)^{n/(n - 1)}$.
+
+(3) On an exhausted concentric sub-ball $B(x_0, \theta r)$ ($\theta \in (0, 1)$), for any smooth $u \in C^\infty(\mathbb{R}^n, [0, 1])$ with mean $\bar{u}$ on $B(x_0, \theta r)$, integrating $u(x) - u(y) = \int_0^1 \langle \nabla u((1 - t) x + t y), y - x \rangle\,dt$ over $x, y \in B(x_0, \theta r)$ (using convexity of the ball and the change of variables $z = (1 - t) x + t y$ for $t \le 1/2$ and $t \ge 1/2$ separately) yields $\int_{B(x_0, \theta r)} |u - \bar{u}|\,dx \le 2^n \theta r \int_{B(x_0, \theta r)} \|\nabla u\|\,dx$. Applying (1), letting $u \to \mathbf{1}_\Omega$ (for which $\int |u - \bar{u}| \to 2 \mathcal{L}^n(\Omega \cap B_\theta) \mathcal{L}^n(B_\theta \setminus \Omega) / \mathcal{L}^n(B_\theta) \ge \min(\mathcal{L}^n(\Omega \cap B_\theta), \mathcal{L}^n(B_\theta \setminus \Omega))$), and then letting $\theta \uparrow 1$ gives the single-ball bound with $C_B(n) = 2^n$. For a connected overlap chain $B_0, \ldots, B_{L - 1}$, set $m_j = \mathcal{L}^n(\Omega \cap B_j) \le C_B r_j P_0$ (if $m_j \le \frac{1}{2} \mathcal{L}^n(B_j)$) and $m_j' = \mathcal{L}^n(B_j \setminus \Omega) \le C_B r_j P_0$ (otherwise). If $m_0 \le \frac{1}{2} \mathcal{L}^n(B_0)$, notice that for any pair with $\mathcal{L}^n(B_i \cap B_j) \ge \alpha$, $B_i \cap B_j \subset (\Omega \cap B_i) \cup (B_j \setminus \Omega)$ forces $m_i + m_j' \ge \alpha$, so if $m_j' \le C_B r_j P_0$ then $P_0 \ge \alpha / (C_B r_j + C_i)$, whence $m_j \le \mathcal{L}^n(B_j) \le (\mathcal{L}^n(B_j)/\alpha)(C_B r_j + C_i) P_0$; strong induction on $j$ bounds $\sum_j m_j$ (and symmetrically $\sum_j m_j'$ if $m_0 > \frac{1}{2} \mathcal{L}^n(B_0)$) by $C_{\mathrm{ch}} P_0$.
+
+(4) Since $\Omega$ is bounded, pick $R > H$ with $\Omega \subset B(0, R)$. For any compact $K \subset E \cap \{0 < x_{i_0} < H\}$, by outward-closedness the segment $\{x + s e_{i_0} : 0 \le s \le R\}$ lies in $E$ for every $x \in K$, and its endpoint lies in $B(0, R)^c \subset \Omega^c$. Applying (1) on a compact neighborhood of $K + [0, R] e_{i_0}$ inside $E$, for $x \in K$ one has $u(x) = u(x + R e_{i_0}) - \int_0^R \partial_{i_0} u(x + s e_{i_0})\,ds \le u(x + R e_{i_0}) + \int_{x_{i_0}}^{x_{i_0} + R} \|\nabla u(x', t)\|\,dt$; integrating over $x \in K$ (so $x_{i_0}$ ranges over a subset of length at most $H$) and sending $u \to \mathbf{1}_\Omega$ gives $\mathcal{L}^n(\Omega \cap K) \le H\,\mathrm{Per}_{\mathrm{eucl}}(\Omega; E \cap \{x_{i_0} > 0\})$. Symmetrically $\mathcal{L}^n(\Omega \cap K') \le H\,\mathrm{Per}_{\mathrm{eucl}}(\Omega; E \cap \{x_{i_0} < 0\})$ for every compact $K' \subset E \cap \{-H < x_{i_0} < 0\}$. Exhausting both open halves by compact sets, noting that $\{x_{i_0} = 0\}$ is Lebesgue-null, and using disjoint superadditivity $\mathrm{Per}_{\mathrm{eucl}}(\Omega; E_+) + \mathrm{Per}_{\mathrm{eucl}}(\Omega; E_-) \le \mathrm{Per}_{\mathrm{eucl}}(\Omega; E) \le P_0$ yields $\mathcal{L}^n(\Omega \cap E \cap \{|x_{i_0}| < H\}) \le H\,P_0$.
+\end{proof}
+
+\section{Topological Invariants, Dimension-Two Classification, and Prime-Cluster Weights}
+
+\subsection{Homotopy separation of spheres and sphere products}
+
+Write $S^d = \{x \in \mathbb{R}^{d + 1} : \|x\| = 1\}$ (\leandecl{unitSphere}). A continuous map $f : X \to Y$ is \emph{nullhomotopic} (\leandecl{IsNullhomotopicMap}) if there exist $y_0 \in Y$ and a continuous map $H : [0, 1] \times X \to Y$ with $H(0, x) = f(x)$ and $H(1, x) = y_0$ for all $x \in X$.
+
+\begin{proposition}[Elementary topological separation of $S^{n - 1}$ and $S^p \times S^{n - 1 - p}$]
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textup{(Sub-dimensional nullhomotopy)} If $0 \le k < m$, every continuous map $f : S^k \to S^m$ is nullhomotopic.
+\item (Essential identity on $S^k$) For every $k \ge 1$, the identity map $\mathrm{id}_{S^k} : S^k \to S^k$ is not nullhomotopic.
+\item (Non-homeomorphism of spheres and sphere products) If $1 \le p < d$ and $1 \le q < d$, then $S^d \not\cong S^p \times S^q$. If $1 \le p_1 \le q_1$, $1 \le p_2 \le q_2$, and $p_1 < p_2$, then $S^{p_1} \times S^{q_1} \not\cong S^{p_2} \times S^{q_2}$.
+\item (Component-count separation) If $\{A_i\}_{i \in I}$ and $\{B_j\}_{j \in J}$ are finite families of pairwise disjoint connected compact subsets of a topological space $E$ with $|I| \ne |J|$, then $\bigcup_{i \in I} A_i \not\cong \bigcup_{j \in J} B_j$.
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+(1) By compactness of $S^k$ and Stone--Weierstrass (or radial convolution of a Tietze extension), choose a Lipschitz map $g : S^k \to \mathbb{R}^{m + 1}$ with $\|g(x) - f(x)\| < 1/2$ for all $x \in S^k$, so $\tilde{g}(x) = g(x)/\|g(x)\| \in S^m$ satisfies $\|\tilde{g}(x) - f(x)\| < 2$ and is homotopic to $f$ along the normalized straight-line homotopy $H_1(t, x) = \frac{(1 - t) f(x) + t \tilde{g}(x)}{\|(1 - t) f(x) + t \tilde{g}(x)\|}$. Since $\tilde{g}$ is Lipschitz and $k < m$, the $(k + 1)$-dimensional radial cone $\Phi : [0, 2] \times S^k \to \mathbb{R}^{m + 1}$, $\Phi(r, x) = r \tilde{g}(x)$, is Lipschitz from a space of dimension $k + 1 \le m < m + 1$, so covering $[0, 2] \times S^k$ by $O(\delta^{-(k + 1)})$ balls of radius $\delta$ covers $\mathrm{im}(\Phi)$ by $O(\delta^{-(k + 1)})$ balls of volume $O(\delta^{m + 1})$, yielding $\mathcal{L}^{m + 1}(\mathrm{im}(\Phi)) = 0$. Since $\mathcal{L}^{m + 1}(B(0, 2) \setminus \overline{B(0, 1/2)}) > 0$, $\tilde{g}$ is not surjective: there exists $p \in S^m \setminus \mathrm{im}(\tilde{g})$. Then $-p$ is never antipodal to $\tilde{g}(x)$, and normalizing $(1 - t) \tilde{g}(x) + t (-p)$ contracts $\tilde{g}$ to $-p$; concatenating the two homotopies contracts $f$ to $-p$.
+
+(2) Suppose $H : [0, 1] \times S^k \to S^k$ were a homotopy from $\mathrm{id}_{S^k}$ to a constant $y_0 \in S^k$. Define $r : \overline{B(0, 1)} \to S^k$ on $\mathbb{R}^{k + 1}$ by $r(x) = H(1 - \|x\|, x/\|x\|)$ for $x \ne 0$ and $r(0) = y_0$. Compactness of $S^k$ guarantees continuity at $0$, and $r|_{S^k} = \mathrm{id}_{S^k}$, giving a continuous retraction of the closed $(k + 1)$-ball onto its boundary $S^k$. First modify $r$ on the outer collar $\|x\| \in [1/2, 1]$ by setting $r_1(x) = r(2 x)$ for $\|x\| \le 1/2$ and $r_1(x) = x / \|x\|$ for $\|x\| \ge 1/2$, so $r_1 : \mathbb{R}^{k + 1} \to S^k$ is continuous and equals $x / \|x\|$ outside $B(0, 1/2)$. Following Milnor \cite{Mil78}, convolve $r_1$ with a smooth radial mollifier of tiny radius $\delta \in (0, 1/8)$ and normalize on $\overline{B(0, 1)}$, then smoothly blend back to $x / \|x\|$ near $S^k$ (where the mollified map is uniformly close to $x / \|x\|$) to obtain a smooth retraction $\tilde{r} : \overline{B(0, 1)} \to S^k$ with $\tilde{r}(x) = x$ for all $x \in S^k$ and bounded derivative $\|D\tilde{r}(x)\| \le M$. Set $f_t(x) = (1 - t) x + t \tilde{r}(x)$ for $t \in [0, 1]$. For every $t \in [0, 1]$, $f_t|_{S^k} = \mathrm{id}_{S^k}$, and for $0 \le t < (M + 2)^{-1}$ the perturbation $t(\tilde{r}(x) - x)$ is a strict contraction, so $f_t$ is a smooth bijection from $B(0, 1)$ onto $B(0, 1)$ with $\det(Df_t(x)) > 0$ and therefore $I(t) = \int_{B(0, 1)} \det(Df_t(x))\,dx = \mathcal{L}^{k + 1}(B(0, 1)) > 0$ by the change-of-variables formula. Since $I(t)$ is a polynomial of degree at most $k + 1$ in $t$ that is constant on $[0, (M + 2)^{-1})$, $I(t) = \mathcal{L}^{k + 1}(B(0, 1))$ for all $t \in [0, 1]$. Yet at $t = 1$, $f_1 = \tilde{r}$ takes values in $S^k$, so differentiating $\|\tilde{r}(x)\|^2 = 1$ gives $\langle \tilde{r}(x), D\tilde{r}(x) v \rangle = 0$ for all $v \in \mathbb{R}^{k + 1}$; thus $D\tilde{r}(x)$ is never surjective, $\det(Df_1(x)) = 0$ everywhere on $B(0, 1)$, and $I(1) = 0$, a contradiction (\leandecl{sphere_id_not_nullhomotopic}).
+
+(3) If $h : S^p \times S^q \to S^d$ were a homeomorphism ($1 \le p < d$), fix $y_0 \in S^q$ and define $\iota(x) = (x, y_0)$ and $\pi_1(x, y) = x$. Then $h \circ \iota : S^p \to S^d$ is nullhomotopic by (1), so $\mathrm{id}_{S^p} = \pi_1 \circ h^{-1} \circ h \circ \iota$ is nullhomotopic, contradicting (2). Likewise, if $h : S^{p_1} \times S^{q_1} \to S^{p_2} \times S^{q_2}$ were a homeomorphism with $1 \le p_1 < p_2 \le q_2$, write $h(\iota(x)) = (g_1(x), g_2(x)) \in S^{p_2} \times S^{q_2}$; since $p_1 < p_2$ and $p_1 < q_2$, both $g_1$ and $g_2$ are nullhomotopic by (1), so $h \circ \iota$ is nullhomotopic in $S^{p_2} \times S^{q_2}$, forcing $\mathrm{id}_{S^{p_1}} = \pi_1 \circ h^{-1} \circ h \circ \iota$ to be nullhomotopic, contradicting (2).
+
+(4) Each $A_i$ is connected and clopen in $\bigcup_{i' \in I} A_{i'}$ (its complement $\bigcup_{i' \ne i} A_{i'}$ is compact, hence closed), so the connected components of $\bigcup_{i \in I} A_i$ are precisely the $|I|$ sets $A_i$; a homeomorphism induces a bijection on connected components (\leandecl{disjoint_union_connected_not_homeo_of_card_ne}).
+\end{proof}
+
+Applying Proposition~3.1(3) to $\Sigma_0 \cong S^{n - 1}$ and $\Sigma_p \cong S^p \times S^{n - 1 - p}$ for $1 \le p \le \lfloor (n - 1)/2 \rfloor$ ($n \ge 3$) shows that all $\lfloor (n + 1)/2 \rfloor = 1 + \lfloor (n - 1)/2 \rfloor$ hypersurfaces are connected (as $p \ge 1$ and $n - 1 - p \ge 1$) and pairwise non-homeomorphic (since $1 \le p \le n - 1 - p < n - 1$, and $1 \le p_1 < p_2 \le \lfloor (n - 1)/2 \rfloor$ implies $p_2 \le n - 1 - p_2$).
+
+We also record the elementary Jordan--Brouwer criterion for uniqueness of the enclosed region (\leandecl{hasUniqueBoundedComplementRegion_of_connected_compl}): if $P \subset \mathbb{R}^n$ is compact, $\Omega$ is a nonempty bounded open set with $\partial \Omega = P$, and $(\Omega \cup P)^c = \overline{\Omega}^c$ is connected, then $\Omega$ is the unique bounded open set with frontier $P$. Indeed, $\overline{\Omega}^c$ is unbounded (since $\Omega \cup P$ is bounded) and connected, and for any bounded open $\Omega'$ with $\partial \Omega' = P$, the intersection $\Omega' \cap \overline{\Omega}^c$ is clopen in $\overline{\Omega}^c$ and strictly contained in $\overline{\Omega}^c$, hence empty; thus $\Omega' \subset \overline{\Omega}$, and taking interiors gives $\Omega' \subset \mathrm{int}(\overline{\Omega}) = \Omega$ (as $\mathrm{int}(\overline{\Omega}) \setminus \Omega \subset P$ and any $x \in \mathrm{int}(\overline{\Omega}) \cap P$ cannot meet $\overline{\Omega}^c$, which we verify directly for every level set $\{\rho_i = r\}$ since $\Omega_i = \{\rho_i < r\}$ and $\overline{\Omega_i}^c = \{\rho_i > r\}$ are both connected). Reversing roles via $\Omega \cap \overline{\Omega'}^c$: $\Omega \setminus \overline{\Omega'}$ is clopen in connected $\Omega$ and empty because $\partial \Omega' = P$ forces $\Omega \cap \Omega' \ne \emptyset$ (around any $x \in P$, $\Omega'$ cannot lie entirely in $\overline{\Omega}^c$), giving $\Omega = \Omega'$.
+
+\subsection{Classification of connected compact embedded smooth curves in \texorpdfstring{$\mathbb{R}^2$}{R2}}
+
+\begin{proposition}[Dimension-two connected uniqueness]
+Every connected compact embedded smooth hypersurface $P \subset \mathbb{R}^2$ is homeomorphic to $S^1$. Consequently, no two connected compact embedded smooth hypersurfaces in $\mathbb{R}^2$ are non-homeomorphic.
+\end{proposition}
+
+\begin{proof}
+At each $x \in P$, applying the implicit function theorem to a local defining function $f$ produces a canonical unit-speed smooth local parametrization $\gamma_x : (-\varepsilon_x, \varepsilon_x) \to P$ with $\gamma_x(0) = x$, $\|\gamma_x'(s)\| = 1$, and image an open neighborhood of $x$ in $P$ homeomorphic to $(-\varepsilon_x, \varepsilon_x)$, oriented consistently via the $90^\circ$ rotation of the tangent vector (any two unit-speed local parametrizations differ locally by $s \mapsto \pm s + c$). Pick a basepoint $x_0 \in P$ and fix one of the two unit tangent directions $v_0$ at $x_0$. By uniqueness of unit-speed ODE continuation (gluing overlapping unit-speed local charts), there is a unique globally defined smooth unit-speed curve $\gamma : \mathbb{R} \to P$ with $\gamma(0) = x_0$, $\gamma'(0) = v_0$, and $\|\gamma'(s)\| = 1$ for all $s \in \mathbb{R}$ that is a local homeomorphism onto an open subset of $P$. By compactness of $P$, $\gamma$ cannot be injective on $\mathbb{R}$ (otherwise the disjoint open arc images $\gamma((k \delta, (k + 1) \delta))$ would fail to have a convergent subsequence without self-intersection); let $L = \inf \{s > 0 : \gamma(s) = x_0\} > 0$ (strictly positive by local injectivity near $0$, and finite because the earliest return $\gamma(s_1) = \gamma(s_2)$ with $0 \le s_1 < s_2$ implies $\gamma(s_2 - s_1) = \gamma(0) = x_0$ by backward local uniqueness once the tangent signs are matched: if $\gamma'(s_2) = -\gamma'(s_1)$, then $\gamma((s_1 + s_2)/2 + u) = \gamma((s_1 + s_2)/2 - u)$, contradicting $\|\gamma'((s_1 + s_2)/2)\| = 1$). Thus $\gamma(s + L) = \gamma(s)$ for all $s \in \mathbb{R}$ and $\gamma$ is injective on $[0, L)$. The induced map $\bar{\gamma} : S^1 \to P$, $\bar{\gamma}(\cos \theta, \sin \theta) = \gamma\bigl(\frac{L}{2\pi} \theta\bigr)$, is continuous and injective from compact $S^1$ into Hausdorff $P$, and its image is both compact (hence closed) and open (by local homeomorphicity) and nonempty in connected $P$, hence equals $P$. Therefore $\bar{\gamma} : S^1 \to P$ is a homeomorphism (\leandecl{connected_compact_hypersurface_dim2_homeo_circle}, \leandecl{no_connected_nonhomeomorphic_dim2}).
+\end{proof}
+
+\subsection{Prime-weighted cluster combinatorics}
+
+\begin{lemma}[Prime-cluster unit-subset-sum uniqueness]
+For every integer $k \ge 2$, let $p_1 < p_2 < \ldots < p_{k - 1}$ be $k - 1$ distinct prime numbers (for instance the first $k - 1$ primes), set $m = 1 + \sum_{j = 1}^{k - 1} p_j$, and partition $\{0, \ldots, m - 1\} = S_0 \sqcup S_1 \sqcup \ldots \sqcup S_{k - 1}$ with $|S_0| = 1$ and $|S_j| = p_j$ for $1 \le j \le k - 1$. Define weights $w_i = 1$ for $i \in S_0$ and $w_i = 1 / p_j$ for $i \in S_j$ ($1 \le j \le k - 1$). Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item $w_i > 0$ for all $i$, $\sum_{i \in S_r} w_i = 1$ for every $0 \le r \le k - 1$, and $|S_0|, |S_1|, \ldots, |S_{k - 1}|$ are pairwise distinct.
+\item For every subset $S \subset \{0, \ldots, m - 1\}$, $\sum_{i \in S} w_i = 1$ if and only if $S = S_r$ for some $0 \le r \le k - 1$.
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+Statement (1) is immediate since $1 < p_1 < \ldots < p_{k - 1}$ and $|S_j| \cdot (1 / p_j) = 1$. For (2), let $c_r = |S \cap S_r|$, so $c_0 \in \{0, 1\}$, $0 \le c_j \le p_j$, and $\sum_{i \in S} w_i = c_0 + \sum_{j = 1}^{k - 1} \frac{c_j}{p_j} = 1$. Set $Q = \prod_{j = 1}^{k - 1} p_j$ and $Q_j = Q / p_j$. Clearing denominators gives $(1 - c_0) Q = \sum_{j = 1}^{k - 1} c_j Q_j$. Reducing modulo $p_j$, every term $c_{j'} Q_{j'}$ with $j' \ne j$ is divisible by $p_j$, as is $(1 - c_0) Q$, so $p_j \mid c_j Q_j$. Since $p_j$ is prime and distinct from all $p_{j'}$ ($j' \ne j$), $\gcd(p_j, Q_j) = 1$, hence $p_j \mid c_j$. Because $0 \le c_j \le p_j$, this forces $c_j \in \{0, p_j\}$, i.e., $c_j / p_j \in \{0, 1\}$ for every $j$. Then $c_0 + \sum_{j = 1}^{k - 1} (c_j / p_j) = 1$ implies that exactly one term equals $1$ and all others equal $0$, meaning $S = S_r$ for a unique $r \in \{0, \ldots, k - 1\}$ (\leandecl{exists_prime_cluster_weights}).
+\end{proof}
+
+\section{Multi-Well Conformal Metric and Zero-Limit Global Calibration}
+
+\subsection{Spherical and toroidal well geometry}
+
+Fix an integer $n \ge 2$ and a finite collection of $m \ge 1$ well specifications $W_i = (p_i, w_i)$ ($i \in \{0, \ldots, m - 1\}$) with $w_i > 0$ and either $p_i = 0$ (spherical well) or $1 \le p_i \le n - 2$ (product well, with $q_i = n - 1 - p_i \ge 1$). Place the $i$-th center at $c_i = (20 i)\,e_0 \in \mathbb{R}^n$, and define the radial function $\rho_i : \mathbb{R}^n \to [0, \infty)$, angular coordinate $\eta_i : \mathbb{R}^n \to [-1, 1]$, unit gradient field $\xi_i : \mathbb{R}^n \to \mathbb{R}^n$, and polar Jacobian $J_i : \mathbb{R}^2 \to \mathbb{R}$ by:
+
+\begin{itemize}[leftmargin=1.6em]
+\item \textbf{Spherical well ($p_i = 0$):} $\rho_i(x) = \|x - c_i\|$, $\eta_i(x) = 0$, $\xi_i(x) = (x - c_i)/\rho_i(x)$ (for $\rho_i(x) > 0$), $J_i(r, \eta) = r^{n - 1}$, and angular integral $\mathcal{I}_i[g] = \omega_{n - 1} g(0)$ with $|\Theta_i| = \omega_{n - 1} = n \mathcal{L}^n(B^n(0, 1))$.
+\item \textbf{Toroidal product well ($1 \le p_i \le n - 2$, $q_i = n - 1 - p_i \ge 1$):} writing $y = x - c_i = (u, v) \in \mathbb{R}^{p_i + 1} \times \mathbb{R}^{q_i + 1}$ with $R_0 = 3$,
+\[
+\rho_i(x) = \sqrt{(\|u\| - 3)^2 + \|v\|^2}, \qquad \eta_i(x) = \frac{\|u\| - 3}{\rho_i(x)}, \qquad \xi_i(x) = \frac{1}{\rho_i(x)}\left(\frac{\|u\| - 3}{\|u\|}\,u,\ v\right),
+\]
+$J_i(r, \eta) = (3 + r \eta)^{p_i} r^{q_i}$, and angular integral
+\[
+\mathcal{I}_i[g] = \omega_{p_i}\,(q_i + 1) \int_{B^{q_i + 1}(0, 1)} g\left(\frac{w_0}{\|w\|}\right) dw, \qquad |\Theta_i| = \mathcal{I}_i[1] = \omega_{p_i} \omega_{q_i}.
+\]
+\end{itemize}
+
+Set $\Omega_{i, r} = \{x \in \mathbb{R}^n : \rho_i(x) < r\}$, $\Sigma_{i, r} = \{x \in \mathbb{R}^n : \rho_i(x) = r\}$, and $\mathcal{A}_i(r_1, r_2) = \{x \in \mathbb{R}^n : r_1 < \rho_i(x) < r_2\}$. Whenever $\rho_i(x) < 2$, we have $\|x - c_i\| < 5$ (for a product well, $\|u\| < 5$ and $\|v\| < 2$, so $\|y\|^2 = \|u\|^2 + \|v\|^2 < (\|u\|)^2 + \|v\|^2$: more sharply, $\|u\| \le 3 + |\|u\| - 3| \le 3 + \rho_i(x)$ and $\|y\|^2 = 9 + 6(\|u\| - 3) + \rho_i(x)^2 < 9 + 12 + 4 = 25$), and in the product case $\|u\| > 1 > 0$. Since $\|c_i - c_j\| = 20 |i - j| \ge 20$ for $i \ne j$, the open sublevels $\Omega_{i, 2}$ are pairwise disjoint with Euclidean separation at least $10$. Furthermore, since $n \ge 2$, the last coordinate index $n - 1$ satisfies $n - 1 \ge 1$, so $(c_i)_{n - 1} = 0$ and in the product case $n - 1$ belongs to the $v$-block ($p_i + 1 \le n - 1$); therefore $\rho_i(x)$ is nondecreasing in $|x_{n - 1}|$ for every well $i$.
+
+\begin{lemma}[Level-set topology, polar integration, radial divergence, and conformal area]
+For every well $W_i$ and every $r \in (0, 2)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item (Smoothness, topology, and unique region) On $\mathcal{A}_i(0, 2)$, $\rho_i$, $\eta_i$, and $\xi_i$ are $C^\infty$ with $\nabla \rho_i = \xi_i$, $\|\xi_i\| = 1$, and $\langle \nabla \eta_i, \xi_i \rangle = 0$. The level set $\Sigma_{i, r}$ is a connected compact embedded smooth hypersurface homeomorphic to $S^{n - 1}$ (if $p_i = 0$) or to $S^{p_i} \times S^{q_i}$ (if $1 \le p_i \le n - 2$, via $(u, v) \in S^{p_i} \times S^{q_i} \mapsto c_i + ((3 + r v_0) u, r v')$ where $v = (v_0, v') \in \mathbb{R} \times \mathbb{R}^{q_i}$). The sublevel $\Omega_{i, r}$ is regular open with $\partial \Omega_{i, r} = \Sigma_{i, r}$ and is the unique bounded complement region of $\Sigma_{i, r}$.
+\item (Polar integration and Jacobian-weighted divergence) For every $0 < r_1 \le r_2 \le 2$ and continuous $H : [r_1, r_2] \times [-1, 1] \to \mathbb{R}$,
+\[
+\int_{\mathcal{A}_i(r_1, r_2)} \frac{H(\rho_i(x), \eta_i(x))}{J_i(\rho_i(x), \eta_i(x))}\,dx = \int_{r_1}^{r_2} \mathcal{I}_i[H(s, \cdot)]\,ds.
+\]
+For every $U : \mathbb{R}^2 \to \mathbb{R}$ differentiable at $(\rho_i(x), \eta_i(x))$ with $x \in \mathcal{A}_i(0, 2)$, the vector field $Z(y) = \frac{U(\rho_i(y), \eta_i(y))}{J_i(\rho_i(y), \eta_i(y))}\,\xi_i(y)$ satisfies
+\[
+\mathrm{div}_{\mathrm{eucl}}(Z)(x) = \frac{(\partial_r U)(\rho_i(x), \eta_i(x))}{J_i(\rho_i(x), \eta_i(x))},
+\]
+and if $Z \in C_c^1(\mathbb{R}^n, \mathbb{R}^n)$ agrees with this form on $\mathcal{A}_i(r - \delta, r)$ ($0 < \delta < r < 2$) for continuous $U$, then $\int_{\Omega_{i, r}} \mathrm{div}_{\mathrm{eucl}}(Z)\,dx = \mathcal{I}_i[U(r, \cdot)]$.
+\item (Exact conformal area) If $\varphi \in C^\infty(\mathbb{R}^n, (0, \infty))$ satisfies $\varphi(x)^{n - 1} J_i(\rho_i(x), \eta_i(x)) = a(\rho_i(x), \eta_i(x))$ on $\mathcal{A}_i(r - 2\delta, r + 2\delta)$ with $a$ smooth and strictly positive, then $\mathrm{Area}_{\varphi^2 I_n}(\Sigma_{i, r}) = \mathcal{I}_i[a(r, \cdot)]$.
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+Part (1) is direct differentiation: for $1 \le p_i \le n - 2$, setting $t = \|u\| - 3$, $\nabla \rho_i = \rho_i^{-1}(t u/\|u\|, v) = \xi_i$, $\|\xi_i\|^2 = \rho_i^{-2}(t^2 + \|v\|^2) = 1$, and $\langle \nabla(t/\rho_i), \xi_i \rangle = \rho_i^{-1} \langle (u/\|u\|, 0), \xi_i \rangle - t \rho_i^{-2} = \rho_i^{-2}(t - t) = 0$. The map $S^{p_i} \times S^{q_i} \to \Sigma_{i, r}$ is a continuous bijection from a compact connected space (since $p_i \ge 1$ and $q_i \ge 1$) to a Hausdorff space, with inverse $x \mapsto \bigl(u/\|u\|, ((\|u\| - 3)/r, v/r)\bigr)$, and $\{\rho_i > r\}$ is path-connected (connect any point to the complement of $\overline{B(c_i, 5)}$, which is connected for $n \ge 2$).
+
+For (2), applying Fubini on $\mathbb{R}^{p_i + 1} \times \mathbb{R}^{q_i + 1}$ and Euclidean radial scaling $\mathcal{L}^{d + 1}(B(0, R)) = R^{d + 1} \mathcal{L}^{d + 1}(B(0, 1))$ gives $\int_{r_1 < \|u\| < r_2} f(\|u\|)\,du = \omega_d \int_{r_1}^{r_2} s^d f(s)\,ds$ via the fundamental theorem of calculus for $0$-homogeneous integrands, and changing variables to $(z_0, v) = (\|u\| - 3, v) \in \mathbb{R}^{q_i + 1}$ transforms $(3 + z_0)^{p_i}\,dz_0\,dv$ into the claimed polar integral without spherical coordinate charts. Next, $\mathrm{div}_{\mathrm{eucl}}(\xi_i) = \frac{p_i}{\|u\|} \frac{\|u\| - 3}{\rho_i} + \frac{q_i}{\rho_i} = \frac{\partial_r J_i(\rho_i, \eta_i)}{J_i(\rho_i, \eta_i)}$ (and $\frac{n - 1}{\rho_i}$ when $p_i = 0$), so by the product rule and $\langle \nabla \eta_i, \xi_i \rangle = 0$,
+\[
+\mathrm{div}_{\mathrm{eucl}}\left(\frac{U}{J_i} \xi_i\right) = \frac{\partial_r U}{J_i} - \frac{U\,\partial_r J_i}{J_i^2} + \frac{U}{J_i} \frac{\partial_r J_i}{J_i} = \frac{\partial_r U}{J_i}.
+\]
+For the sublevel flux, multiply $Z$ by a smooth radial cutoff $\beta_\varepsilon(\rho_i)$ equal to $1$ on $(-\infty, r - \varepsilon]$ and $0$ on $[r, \infty)$: since $\int_{\mathbb{R}^n} \mathrm{div}(\beta_\varepsilon(\rho_i) Z) = 0$, we obtain the identity $\int_{\Omega_{i, r}} \beta_\varepsilon(\rho_i)\,\mathrm{div}(Z) = -\int_{\mathcal{A}_i(r - \varepsilon, r)} \beta_\varepsilon'(\rho_i) (U/J_i)(\rho_i, \eta_i)\,dx = -\int_{r - \varepsilon}^r \beta_\varepsilon'(s)\,\mathcal{I}_i[U(s, \cdot)]\,ds$, which converges to $\mathcal{I}_i[U(r, \cdot)]$ as $\varepsilon \to 0^+$ by continuity of $s \mapsto \mathcal{I}_i[U(s, \cdot)]$ and $-\int_{r - \varepsilon}^r \beta_\varepsilon'(s)\,ds = 1$.
+
+For (3), multiplying $\frac{a(\rho_i, \eta_i)}{J_i(\rho_i, \eta_i)} \xi_i$ (which has norm $\varphi^{n - 1}$) by a smooth radial cutoff equal to $1$ near $r$ produces a subunit $C_c^\infty$ test field with $\int_{\Omega_{i, r}} \mathrm{div}(Z) = \mathcal{I}_i[a(r, \cdot)]$, so $\mathrm{Area}_g(\Sigma_{i, r}) = \mathrm{Per}_g(\Omega_{i, r}) \ge \mathcal{I}_i[a(r, \cdot)]$ by Proposition~2.2(2). For the reverse inequality, given any subunit $X \in C_c^\infty(\mathbb{R}^n, \mathbb{R}^n)$, testing against $(1 - \beta_\varepsilon(\rho_i))$ gives
+\[
+\int_{\Omega_{i, r}} \mathrm{div}(X) = \lim_{\varepsilon \to 0^+} -\int_{\mathcal{A}_i(r - \varepsilon, r)} \beta_\varepsilon'(\rho_i) \langle X, \xi_i \rangle\,dx \le \lim_{\varepsilon \to 0^+} -\int_{r - \varepsilon}^r \beta_\varepsilon'(s)\,\mathcal{I}_i[a(s, \cdot)]\,ds = \mathcal{I}_i[a(r, \cdot)]
+\] since $\langle X, \xi_i \rangle \le \|X\| \le \varphi^{n - 1} = a / J_i$ and $\beta_\varepsilon' \le 0$. Taking the supremum over $X$ yields $\mathrm{Area}_g(\Sigma_{i, r}) = \mathrm{Per}_g(\Omega_{i, r}) = \mathcal{I}_i[a(r, \cdot)]$.
+\end{proof}
+
+\subsection{Single-well harmonic-glued profile and sub-calibration package}
+
+Let $\chi : \mathbb{R} \to [0, 1]$ denote the standard $C^\infty$ transition function (equal to $0$ on $(-\infty, 0]$, strictly between $0$ and $1$ on $(0, 1)$, and equal to $1$ on $[1, \infty)$), and define
+
+\[
+\chi_{\mathrm{in}}(r) = \chi\left(\frac{r - 3/4}{1/8}\right), \qquad \chi_{\mathrm{out}}(r) = \chi\left(\frac{r - 5/4}{1/12}\right), \qquad \sigma(t) = \frac{t^3}{\sqrt{t^2 + 1}}.
+\]
+
+Clearly $\sigma \in C^\infty(\mathbb{R})$ is odd, strictly negative on $(-\infty, 0)$, strictly positive on $(0, \infty)$, and satisfies $|\sigma(t)| \le t^2$ for all $t \in \mathbb{R}$ (since $|t| = \sqrt{t^2} \le \sqrt{t^2 + 1}$), so $1 + \sigma(s - 1) \in [3/4, 5/4] \subset [0, 2]$ for all $s \in [1/2, 3/2]$. For $A > 0$ and $B > 0$, set $\Lambda(A) = \frac{8}{7 A}$, $a_{0, i} = w_i / |\Theta_i|$, $\psi_{0, i}(\eta) = (a_{0, i} / J_i(1, \eta))^{1/(n - 1)}$,
+
+\[
+a_{\mathrm{neck}, i}(A; r, \eta) = a_{0, i}\bigl(1 + \Lambda(A) \psi_{0, i}(\eta)(r - 1) + 4 (r - 1)^2\bigr), \quad \varphi_{\mathrm{neck}, i}(A; r, \eta) = \left(\frac{a_{\mathrm{neck}, i}(A; r, \eta)}{J_i(r, \eta)}\right)^{1/(n - 1)},
+\]
+
+and define the radial-angular conformal profile $\Phi_i(A, B; r, \eta)$ to equal $B$ for $r \le 3/4$, $\sqrt{A}$ for $r \ge 4/3$, and
+
+\[
+\Phi_i(A, B; r, \eta) = \left(\frac{1 - \chi_{\mathrm{in}}(r)}{B} + \frac{\chi_{\mathrm{in}}(r)(1 - \chi_{\mathrm{out}}(r))}{\varphi_{\mathrm{neck}, i}(A; r, \eta)} + \frac{\chi_{\mathrm{out}}(r)}{\sqrt{A}}\right)^{-1} \qquad \text{for } \frac{3}{4} < r < \frac{4}{3}.
+\]
+
+Setting $\varphi_{i, A, B}(x) = \Phi_i(A, B; \rho_i(x), \eta_i(x))$, note that $\varphi_{i, A, B}$ is globally $C^\infty$ on $\mathbb{R}^n$ (constant near the singular locus $\{\rho_i = 0\}$ and outside $\{\rho_i < 4/3\}$) and restricts to $\varphi_{\mathrm{neck}, i}$ on $[7/8, 5/4]$. On the multi-well configuration $(W_0, \ldots, W_{m - 1})$, the global conformal factor is simply
+
+\[
+\varphi_{A, \mathbf{B}}(x) = \sqrt{A} + \sum_{i = 0}^{m - 1} \bigl(\varphi_{i, A, B_i}(x) - \sqrt{A}\bigr),
+\]
+
+which coincides with $\varphi_{i, A, B_i}$ on each $\Omega_{i, 2}$ and equals $\sqrt{A}$ everywhere on $E_{\mathrm{ext}} = \{x \in \mathbb{R}^n : \rho_i(x) > 4/3\ \forall i\}$ (hence for all $\|x\| \ge 20 m + 5$).
+
+\begin{proposition}[Single-well volume balancing, CMC stability, and active/inactive calibration]
+Let $n \ge 2$, let $W$ be a single well with area weight $w > 0$, and let $\kappa > 0$. There exist constants $r_{\mathrm{in}} \in (11/16, 3/4)$, $A_0 \ge 1$, $C_{\mathrm{core}} > 0$, and $C_{\mathrm{out}} > 0$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item (Core relative Poincare) Every measurable $\Omega \subset \mathbb{R}^n$ with $\mathrm{Per}_{\mathrm{eucl}}(\Omega; \Omega_{3/4}) \le P_0$ satisfies $\min(\mathcal{L}^n(\Omega \cap \Omega_{r_{\mathrm{in}}}), \mathcal{L}^n(\Omega_{r_{\mathrm{in}}} \setminus \Omega)) \le C_{\mathrm{core}}\,P_0$.
+\item (Exact volume calibration and transition estimates) For every $A \ge A_0$, there exists $B > 0$ such that $\varphi_{A, B} \in C^\infty(\mathbb{R}^n, (0, \infty))$ equals $B$ on $\{\rho \le 3/4\}$, $\sqrt{A}$ on $\{\rho \ge 4/3\}$, and $\varphi_{\mathrm{neck}}$ on $\{7/8 \le \rho \le 5/4\}$, and satisfies
+\[
+\int_{\Omega_1} \varphi_{A, B}^n\,dx = w A, \qquad \Lambda(A) \int_{\mathcal{A}(r_{\mathrm{in}}, 1)} \varphi_{A, B}^n\,dx \le \kappa |\Theta|, \qquad 2 \Lambda(A) B^n C_{\mathrm{core}} \le \frac{1}{4} B^{n - 1}.
+\]
+\item \textup{(CMC first variation and quadratic stability)} Defining the functional $F(r) = \mathcal{I}[a_{\mathrm{neck}}(A; r, \cdot)] - \Lambda(A) \int_{\Omega_r} \varphi_{A, B}^n\,dx$, one has $F'(1) = 0$ and $(F(r) - F(1)) \ge 2 w (r - 1)^2$ for all $r \in [15/16, 17/16]$.
+\item \textup{(Active and inactive $C_c^\infty$ sub-calibrations)} There exist smooth vector fields $Z^{\mathrm{act}}$ and $Z^{\mathrm{in}}$ in $C_c^\infty(\mathcal{A}(1/2, 17/12), \mathbb{R}^n)$, each satisfying $\|Z\| \le \varphi_{A, B}^{n - 1}$ everywhere and $\|Z\| \le \frac{1}{2} \varphi_{A, B}^{n - 1}$ on $\Omega_{3/4} \cup \{\rho > 4/3\}$ such that every measurable $\Omega \subset \mathbb{R}^n$ satisfies the active pairing bound
+\[
+\begin{aligned}
+&\int_\Omega \mathrm{div}_{\mathrm{eucl}}(Z^{\mathrm{act}})\,dx \ge w + \Lambda(A)\left(\int_{\Omega \cap \mathcal{A}(r_{\mathrm{in}}, 4/3)} \varphi_{A, B}^n - \int_{\mathcal{A}(r_{\mathrm{in}}, 1)} \varphi_{A, B}^n\right) \\ &\quad + \Lambda(A) \int_{(\Omega \triangle \Omega_1) \cap \mathcal{A}(r_{\mathrm{in}}, 4/3)} |\sigma(\rho - 1)|\,\varphi_{A, B}^n \\
+&\quad - \frac{B^{n - 1}}{4 C_{\mathrm{core}}} \mathcal{L}^n(\Omega_{r_{\mathrm{in}}} \setminus \Omega) - C_{\mathrm{out}} A^{-1/2} (\sqrt{A})^{n - 1} \mathcal{L}^n(\Omega \cap \mathcal{A}(4/3, 17/12))
+\end{aligned}
+\]
+and the inactive pairing bound
+\[
+\int_\Omega \mathrm{div}_{\mathrm{eucl}}(Z^{\mathrm{in}})\,dx \ge 2 \Lambda(A) \int_{\Omega \cap \mathcal{A}(r_{\mathrm{in}}, 4/3)} \varphi_{A, B}^n - C_{\mathrm{out}} A^{-1/2} (\sqrt{A})^{n - 1} \mathcal{L}^n(\Omega \cap \mathcal{A}(4/3, 17/12)).
+\]
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+Let $0 < j_1 \le J(r, \eta) \le j_2$ on $[1/2, 3/2] \times [-1, 1]$ and $V_{\mathrm{core}} = \mathcal{L}^n(\Omega_{3/4}) > 0$. For $A \ge A_1$ (where $\Lambda(A) \sup_{|\eta| \le 1} \psi_0(\eta) \le 1/64$), the neck density satisfies $\frac{1}{2} a_0 \le a_{\mathrm{neck}}(A; r, \eta) \le 3 a_0$ on $[5/8, 3/2] \times [-1, 1]$, together with the strict transition-endpoint lower bounds:
+
+\begin{itemize}[leftmargin=1.6em]
+\item on $[3/4, 7/8]$: $4 (r - 1)^2 \ge 4/64$ and $|\Lambda \psi_0 (r - 1)| \le 1/64$, giving $a_{\mathrm{neck}} \ge \frac{67}{64} a_0 > a_0$;
+\item on $[5/4, 4/3]$: $4 (r - 1)^2 \ge 1/4$ and $|\Lambda \psi_0 (r - 1)| \le 1/64$, giving $a_{\mathrm{neck}} \ge \frac{6}{5} a_0$.
+\end{itemize}
+
+Hence $0 < m_{\mathrm{nk}} \le \varphi_{\mathrm{neck}}(A; r, \eta) \le M_{\mathrm{nk}}$ (with $M_{\mathrm{nk}} \ge 1$) and both $v_{\mathrm{nk}}(r, \eta) = \varphi_{\mathrm{neck}}^n J$ and $|\partial_r v_{\mathrm{nk}}(r, \eta)|$ are bounded on $[7/8, 5/4] \times [-1, 1]$ by an $A$-independent constant $C_v > 0$.
+
+Set $\kappa_0 = \min(\kappa, \frac{1}{32} a_0)$, $K_{\mathrm{in}} = \frac{16 w j_2}{7 V_{\mathrm{core}}}$, $\delta_s = \min\bigl(\frac{1}{32}, \frac{\kappa_0}{4 K_{\mathrm{in}}}\bigr)$, $r_{\mathrm{in}} = \frac{3}{4} - \delta_s \in (\frac{11}{16}, \frac{3}{4})$, and $r_{\mathrm{sp}} = \frac{3}{4} + \delta_s < \frac{7}{8}$. In the spherical case $\Omega_{3/4} = B(c, 3/4)$ satisfies (1) directly by Proposition~2.3(3); in the product case, choosing a finite $(\delta_s / 3)$-net $\{u_\ell\}$ on the compact connected sphere $S^p$ ordered by a connected $(\delta_s)$-step chain, the balls $B(c + (3 u_\ell, 0), 3/4) \subset \Omega_{3/4}$ cover $\Omega_{r_{\mathrm{in}}}$ with pairwise step overlaps of positive measure, so Proposition~2.3(3) again yields $C_{\mathrm{core}} > 0$.
+
+For $A \ge A_0$ sufficiently large, $b \mapsto \int_{\Omega_1} \varphi_{A, b}^n$ is continuous on $[1, B_{\mathrm{hi}}]$ with $B_{\mathrm{hi}} = (w A / V_{\mathrm{core}})^{1/n}$, is at most $\mathcal{L}^n(\Omega_1) M_{\mathrm{nk}}^n \le w A$ at $b = 1$, and is at least $V_{\mathrm{core}} B_{\mathrm{hi}}^n = w A$ at $b = B_{\mathrm{hi}}$, so the intermediate value theorem yields $B \in [1, B_{\mathrm{hi}}]$ with $\int_{\Omega_1} \varphi_{A, B}^n = w A$. In particular, $B^n \le w A / V_{\mathrm{core}}$. On $[r_{\mathrm{sp}}, 7/8]$, harmonic interpolation gives $\Phi(A, B; s, \eta) \le M_{\mathrm{sp}} := M_{\mathrm{nk}} / \chi_{\mathrm{in}}(r_{\mathrm{sp}})$ for \emph{every} $B > 0$, whence splitting $\mathcal{A}(r_{\mathrm{in}}, 7/8) = \mathcal{A}(r_{\mathrm{in}}, r_{\mathrm{sp}}) \cup \mathcal{A}(r_{\mathrm{sp}}, 7/8)$ gives the two-piece estimate
+\[
+2 \Lambda(A) \int_{r_{\mathrm{in}}}^{7/8} \Phi(A, B; s, \eta)^n J(s, \eta)\,ds \le 2 \Lambda(A) (2 \delta_s) B^n j_2 + 2 \Lambda(A) \tfrac{1}{8} M_{\mathrm{sp}}^n j_2 \le 2 \delta_s K_{\mathrm{in}} + O(A^{-1}) \le \kappa_0,
+\]
+and the same decomposition shows that $\int_{\mathcal{A}(3/4, 1)} \varphi_{A, B}^n < \frac{1}{2} w A$, forcing $V_{\mathrm{core}} B^n > \frac{1}{2} w A$ and thus $B = \Omega(A^{1/n})$ as large as desired (in particular $B \ge M_{\mathrm{nk}}$, $B \ge 3 a_0 / j_1$, $B \ge 8 D_{\mathrm{cut}} (a_0 / j_1) C_{\mathrm{core}}$, and $B \ge 16 (w / V_{\mathrm{core}}) C_{\mathrm{core}}$, which gives $2 \Lambda(A) B^n C_{\mathrm{core}} \le \frac{16 w}{7 V_{\mathrm{core}}} C_{\mathrm{core}} \le \frac{1}{4} B \le \frac{1}{4} B^{n - 1}$). Together with $\Lambda(A) C_v \le \frac{1}{12} \min(\kappa_0, a_0)$ on $[7/8, 1]$, this proves (2).
+
+For (3), writing $v(s, \eta) = \Phi(A, B; s, \eta)^n J(s, \eta)$, we have $v(1, \eta) = a_0 \psi_0(\eta)$, $\mathcal{I}[a_{\mathrm{neck}}(A; r, \cdot)] = w + \Lambda(A) a_0 \mathcal{I}[\psi_0](r - 1) + 4 w (r - 1)^2$, and $\int_{\Omega_r} \varphi_{A, B}^n - w A = \int_1^r \mathcal{I}[v(s, \cdot)]\,ds$ for $r \in (7/8, 5/4)$. Differentiating at $r = 1$ cancels the linear term $\Lambda(A) a_0 \mathcal{I}[\psi_0]$ identically ($F'(1) = 0$), while $|v(s, \eta) - v(1, \eta)| \le C_v |s - 1|$ gives $\Lambda(A) \left|\int_1^r (\mathcal{I}[v(s, \cdot)] - \mathcal{I}[v(1, \cdot)])\,ds\right| \le \Lambda(A) C_v |\Theta| (r - 1)^2 \le w (r - 1)^2$, leaving $F(r) - F(1) \ge (4 - 1) w (r - 1)^2 \ge 2 w (r - 1)^2$.
+
+For (4), define the smooth active weight $q_1(s) = 1 + \sigma(s - 1)$ (which lies in $[0, 2]$ on $[5/8, 3/2]$) with $(u_0, r_0) = (a_0, 1)$, and the smooth inactive weight $q_0(s) = 2 \chi\bigl(\frac{s - 11/16}{r_{\mathrm{in}} - 11/16}\bigr)$ (which vanishes on $(-\infty, 11/16]$, equals $2$ on $[r_{\mathrm{in}}, \infty)$, and lies in $[0, 2]$ everywhere) with $(u_0, r_0) = (0, r_{\mathrm{in}})$, together with the smooth radial flux
+\[
+U(r, \eta) = u_0 + \Lambda(A) \int_{r_0}^r q(s)\,v(s, \eta)\,ds
+\]
+(with $\eta$ smoothly clamped outside $[-1, 1]$ into $(-3/2, 3/2)$), and define
+\[
+Z(x) = \frac{c_{\mathrm{in}}(\rho(x))\,c_{\mathrm{out}}(\rho(x))\,U(\rho(x), \eta(x))}{J(\rho(x), \eta(x))}\,\xi(x),
+\]
+where $c_{\mathrm{in}}(s) = \chi\bigl(\frac{s - 21/32}{1/32}\bigr)$ transitions from $0$ to $1$ on $[21/32, 11/16] \subset (1/2, r_{\mathrm{in}})$ and $c_{\mathrm{out}}(s) = 1 - \chi\bigl(\frac{s - 4/3}{1/12}\bigr)$ transitions from $1$ to $0$ on $[4/3, 17/12]$, with $|c_{\mathrm{in}}'|$ and $|c_{\mathrm{out}}'|$ bounded by $D_{\mathrm{cut}}$. Setting $a(r, \eta) = \Phi(A, B; r, \eta)^{n - 1} J(r, \eta)$, we check $|U(r, \eta)| \le a(r, \eta)$ on $[3/4, 4/3]$ in all three regimes:
+
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Inner transition $[3/4, 7/8]$}: since $B \ge M_{\mathrm{nk}}$, harmonic interpolation gives $\Phi \ge \varphi_{\mathrm{neck}}$, hence $a(r, \eta) \ge a_{\mathrm{neck}}(r, \eta) \ge \frac{67}{64} a_0 > a_0$. In the active case, $U(r, \eta) \in [\frac{1}{2} a_0, a_0]$ (by the two-piece bound $\kappa_0 \le \frac{1}{32} a_0$ plus $\Lambda C_v \le \frac{1}{12} a_0$); in the inactive case, $0 \le U(r, \eta) \le 2 \kappa_0 < a_0$.
+\item \emph{Neck $[7/8, 5/4]$}: here $a(r, \eta) = a_{\mathrm{neck}}(r, \eta)$. In the active case, $|(1 + \sigma(s - 1)) v(s, \eta) - v(1, \eta)| \le |v(s, \eta) - v(1, \eta)| + |s - 1| v(s, \eta) \le 2 C_v |s - 1|$, so $0 < U(r, \eta) \le a_0 + \Lambda a_0 \psi_0(\eta)(r - 1) + 2 \Lambda C_v (r - 1)^2 \le a_{\mathrm{neck}}(r, \eta)$ because $2 \Lambda C_v \le \frac{1}{6} a_0 < 4 a_0$ (with strict inequality for every $r \ne 1$). In the inactive case, $0 \le U(r, \eta) \le 2 \kappa_0 + \frac{1}{6} a_0 < \frac{1}{2} a_0 \le a_{\mathrm{neck}}(r, \eta)$.
+\item \emph{Outer transition $[5/4, 4/3]$}: since $\sqrt{A} \ge M_{\mathrm{nk}}$, $\Phi \ge \varphi_{\mathrm{neck}}$ gives $a(r, \eta) \ge \frac{6}{5} a_0$, and monotonicity of $\chi_{\mathrm{out}}$ yields $a(s, \eta) \le K_{\mathrm{out}} a(r, \eta)$ for $5/4 \le s \le r \le 4/3$ with $K_{\mathrm{out}} = \frac{5}{2} (j_2 / j_1)^2$. Since $v(s, \eta) = \Phi(s, \eta) a(s, \eta) \le \sqrt{A} K_{\mathrm{out}} a(r, \eta)$ and $\Lambda(A) \sqrt{A} = \frac{8}{7} A^{-1/2}$, we obtain $\Lambda(A) \int_{5/4}^r 2 v(s, \eta)\,ds \le \frac{1}{20} a(r, \eta)$ for $A \ge (40 K_{\mathrm{out}})^2 + 1$, so $0 \le U(r, \eta) \le \frac{13}{12} a_0 + \frac{1}{20} a(r, \eta) \le a(r, \eta)$ in the active case (and $2 \kappa_0 + \frac{1}{6} a_0 + \frac{1}{20} a(r, \eta) \le a(r, \eta)$ in the inactive case).
+\end{itemize}
+
+On $[21/32, 3/4]$, $|U| \le \frac{3}{2} a_0 \le \frac{1}{2} B^{n - 1} j_1 \le \frac{1}{2} B^{n - 1} J$, while on the collar $[4/3, 17/12]$ one has $|U(r, \eta)| \le C_{u, \mathrm{out}} j_1 A^{-1/2} (\sqrt{A})^{n - 1} \le \frac{1}{2} (\sqrt{A})^{n - 1} J$ for $A \ge (4 C_{u, \mathrm{out}})^2 + 1$. By Lemma~4.1(2), $\int_{\Omega_1} \mathrm{div}(Z^{\mathrm{act}}) = \mathcal{I}[U^{\mathrm{act}}(1, \cdot)] = \mathcal{I}[a_0] = w$, and $\mathrm{div}(Z)$ splits directly (up to the Lebesgue-null surfaces $\Sigma_{r_{\mathrm{in}}}$ and $\Sigma_{4/3}$) into the inner region $\Omega_{r_{\mathrm{in}}}$ (bounded in magnitude by $\frac{B^{n - 1}}{4 C_{\mathrm{core}}}$ in the active case, and pointwise nonnegative in the inactive case since $U^{\mathrm{in}}(s, \eta) = 0$ and $q_0(s) = 0$ on $(-\infty, 11/16]$ while $c_{\mathrm{in}}(s) = 1$, $c_{\mathrm{in}}'(s) = 0$, and $q_0(s) \ge 0$ on $[11/16, r_{\mathrm{in}}]$), the outer collar $\mathcal{A}(4/3, 17/12)$ (bounded below by $-C_{\mathrm{out}} A^{-1/2} (\sqrt{A})^{n - 1}$), and the exact bulk term $\Lambda(A) q(\rho) \varphi_{A, B}^n$ on $\mathcal{A}(r_{\mathrm{in}}, 4/3)$ (where $c_{\mathrm{in}} = c_{\mathrm{out}} = 1$). In the active case, subtracting $\int_{\Omega_1} \mathrm{div}(Z^{\mathrm{act}}) = w$ cancels the inner integral on $\Omega \cap \Omega_{r_{\mathrm{in}}}$ (leaving only $-\int_{\Omega_{r_{\mathrm{in}}} \setminus \Omega}$) and yields on $\mathcal{A}(r_{\mathrm{in}}, 4/3)$ the pointwise identity
+\[
+(\mathbf{1}_\Omega - \mathbf{1}_{\Omega_1})\bigl(1 + \sigma(\rho - 1)\bigr) = (\mathbf{1}_\Omega - \mathbf{1}_{\Omega_1}) + \mathbf{1}_{\Omega \triangle \Omega_1}\,|\sigma(\rho - 1)|,
+\]
+because $\sigma(\rho - 1) > 0$ on $\Omega \setminus \Omega_1$ ($\rho \ge 1$) and $\sigma(\rho - 1) < 0$ on $\Omega_1 \setminus \Omega$ ($\rho < 1$); in the inactive case, since $q_0 \equiv 2$ on $[r_{\mathrm{in}}, 4/3]$ and $\mathrm{div}(Z^{\mathrm{in}}) \ge 0$ on $\Omega_{r_{\mathrm{in}}}$, integrating over $\Omega$ yields the inactive bound directly.
+\end{proof}
+
+\subsection{Global multi-well calibration, stability, and rigidity}
+
+\begin{theorem}[Multi-well global calibration master theorem]
+Let $n \ge 2$, $m \ge 1$, and let $W_0, \ldots, W_{m - 1}$ be well specifications with $w_i > 0$ admitting at least one subset $S_0 \subset \{0, \ldots, m - 1\}$ with $\sum_{i \in S_0} w_i = 1$. Then there exist $A > 0$ and $\mathbf{B} = (B_0, \ldots, B_{m - 1}) \in (0, \infty)^m$ such that for $\varphi = \varphi_{A, \mathbf{B}}$ and $g = \varphi^2 I_n$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item $g$ is smooth, globally uniformly elliptic, and equal to $A I_n$ outside a compact ball, and for every $S \subset \{0, \ldots, m - 1\}$ with $\sum_{i \in S} w_i = 1$, the cluster $P_S = \bigcup_{i \in S} \Sigma_{i, 1}$ with regular-open bounded region $\Omega_S = \bigcup_{i \in S} \Omega_{i, 1}$ is both smooth-isoperimetric and Caccioppoli-isoperimetric of $(n - 1)$-volume $1$ and $n$-volume $A$.
+\item Every individual well $i$ satisfies the CMC first-variation identity and strict quadratic stability of Theorem~1.4(3) on $[15/16, 17/16]$ with $\Lambda = \frac{8}{7 A}$.
+\item There exists a measurable weight $w_{\mathrm{out}} : \mathbb{R}^n \to [0, \infty)$ with $w_{\mathrm{out}} > 0$ almost everywhere such that every bounded measurable $\Omega \subset \mathbb{R}^n$ with $\mathrm{Per}_g(\Omega) \le 1$ satisfies $\mathrm{Vol}_g(\Omega) \le A$ and $\int_{\Omega \triangle \Omega_S} w_{\mathrm{out}}\,dx \le A - \mathrm{Vol}_g(\Omega)$ for some $S$ with $\sum_{i \in S} w_i = 1$; if $\mathrm{Vol}_g(\Omega) = A$, then $\mathrm{Per}_g(\Omega) = 1$ and $\mathcal{L}^n(\Omega \triangle \Omega_S) = 0$ for some unit-weight $S$.
+\item Every compact embedded smooth hypersurface $P$ with bounded region $\Omega$ satisfying $\mathrm{Area}_g(P) \le 1$ and $\mathrm{Vol}_g(\Omega) = A$ satisfies literally $(P, \Omega) = (P_S, \Omega_S)$ for some $S$ with $\sum_{i \in S} w_i = 1$.
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+Define the finite positive subset-sum gaps
+\[
+\begin{aligned}
+&\eta_{\mathrm{over}} = \min \left(\{1\} \cup \left\{\sum_{i \in S} w_i - 1 : S \subset \{0, \ldots, m - 1\},\ \sum_{i \in S} w_i > 1\right\}\right) > 0, \\
+&\eta_{\mathrm{under}} = \min \left\{\,1 - \sum_{i \in S} w_i : S \subset \{0, \ldots, m - 1\},\ \sum_{i \in S} w_i < 1\right\} > 0
+\end{aligned}
+\]
+(the latter set is nonempty as it contains $\emptyset$). Apply Proposition~4.2 to each well $W_i$ with $\kappa_i = \frac{\eta_{\mathrm{over}}}{2 m |\Theta_i|}$, yielding $(r_{\mathrm{in}, i}, A_{0, i}, C_{\mathrm{core}, i}, C_{\mathrm{out}, i})$ so that $\Lambda(A) \int_{\mathcal{A}_i(r_{\mathrm{in}, i}, 1)} \varphi^n \le \frac{\eta_{\mathrm{over}}}{2 m}$. Fix a smooth exterior cutoff $\eta_{\mathrm{far}} = 1 - \sum_{i = 0}^{m - 1} \psi_i \in C^\infty(\mathbb{R}^n, [0, 1])$ where $\psi_i(x) = 1 - \chi((\rho_i(x) - 65/48)/(1/16))$, so $\eta_{\mathrm{far}} = 0$ on $\bigcup_i \{\rho_i \le 65/48\}$, $\eta_{\mathrm{far}} = 1$ on $E_{\mathrm{far}} = \{\forall i,\ \rho_i \ge 17/12\}$, and $\sup_{\mathbb{R}^n} \|\nabla \eta_{\mathrm{far}}\| \le G_{\mathrm{far}}$ (with $\nabla \eta_{\mathrm{far}}$ supported in $\bigcup_i \mathcal{A}_i(4/3, 17/12) \subset \{|x_{n - 1}| < 5\}$). Choose
+\[
+A = \max\left(\max_{0 \le i < m} A_{0, i},\ \bigl(40 (5 C_{\mathrm{out}, \max} + 20)\bigr)^2 + 1,\ 40 C_{\mathrm{gn}} + 1\right), \qquad C_{\mathrm{gn}} = \frac{16}{7} (1 + 5 G_{\mathrm{far}})^{n/(n - 1)},
+\]
+with $C_{\mathrm{out}, \max} = \max_i C_{\mathrm{out}, i}$, and obtain $B_i > 0$ for each $i$. By Lemma~4.1(3) and disjointness of $\Omega_{i, 2}$, every nonempty $S$ satisfies $\mathrm{Area}_g(P_S) = \sum_{i \in S} w_i$ and $\mathrm{Vol}_g(\Omega_S) = \bigl(\sum_{i \in S} w_i\bigr) A$.
+
+Now let $\Omega \subset \mathbb{R}^n$ be any bounded measurable set with $\mathrm{Per}_g(\Omega) \le 1$, and abbreviate $P = \mathrm{Per}_g(\Omega)$, $P_{K, i} = \mathrm{Per}_g(\Omega; \Omega_{i, 3/4})$, and $P_E = \mathrm{Per}_g(\Omega; E_{\mathrm{ext}})$ (all finite). Set $K_i = \Omega_{i, r_{\mathrm{in}, i}}$ and $S = \{i : \mathcal{L}^n(\Omega \cap K_i) > \frac{1}{2} \mathcal{L}^n(K_i)\}$. By Proposition~2.2(1), $P_{\mathrm{eucl}, E} := \mathrm{Per}_{\mathrm{eucl}}(\Omega; E_{\mathrm{ext}}) \le (\sqrt{A})^{-(n - 1)} P_E \le (\sqrt{A})^{-(n - 1)}$ and $\mathrm{Per}_{\mathrm{eucl}}(\Omega; \Omega_{i, 3/4}) \le B_i^{-(n - 1)} P_{K, i}$. Proposition~4.2(1) yields $\mathcal{L}^n(K_i \setminus \Omega) \le C_{\mathrm{core}, i} B_i^{-(n - 1)} P_{K, i}$ for $i \in S$ and $\mathcal{L}^n(\Omega \cap K_i) \le C_{\mathrm{core}, i} B_i^{-(n - 1)} P_{K, i}$ for $i \notin S$.
+
+\textbf{Step 1 (Unconditional exterior absorption).} Since $E_{\mathrm{ext}}$ is outward-closed in $x_{n - 1}$, Proposition~2.3(4) with $H = 5$ gives $\mathcal{L}^n(\Omega \cap E_{\mathrm{ext}} \cap \{|x_{n - 1}| < 5\}) \le 5 P_{\mathrm{eucl}, E}$, and since the collars $\mathcal{A}_i(4/3, 17/12) \subset E_{\mathrm{ext}} \cap \{|x_{n - 1}| < 5\}$ are pairwise disjoint, $\sum_{i = 0}^{m - 1} \mathcal{L}^n(\Omega \cap \mathcal{A}_i(4/3, 17/12)) \le 5 P_{\mathrm{eucl}, E}$. Next, choose $R > 5$ with $\Omega \subset B(0, R)$ and a smooth radial cutoff $\chi_R \in C_c^\infty(B(0, R + 2), [0, 1])$ equal to $1$ on $B(0, R + 1)$ with $\|\nabla \chi_R\| \le 2$. Applying Proposition~2.3(1) on $E_{\mathrm{ext}}$ to produce smooth $u \in C^\infty(\mathbb{R}^n, [0, 1])$ approximating $\mathbf{1}_\Omega$ and applying Proposition~2.3(2) to $w = \chi_R \eta_{\mathrm{far}} u \in C_c^\infty(\mathbb{R}^n)$ (noting $\nabla w = \eta_{\mathrm{far}} \chi_R \nabla u + u \chi_R \nabla \eta_{\mathrm{far}} + u \eta_{\mathrm{far}} \nabla \chi_R$, where the third term concentrates on $B(0, R + 2) \setminus B(0, R + 1) \subset \Omega^c$ and vanishes as $u \to \mathbf{1}_\Omega$, and the second is bounded by $G_{\mathrm{far}} \int_{\mathrm{supp}(\nabla \eta_{\mathrm{far}})} u \to G_{\mathrm{far}} \mathcal{L}^n(\Omega \cap \mathrm{supp}(\nabla \eta_{\mathrm{far}})) \le 5 G_{\mathrm{far}} P_{\mathrm{eucl}, E}$) yields
+\[
+\mathcal{L}^n(\Omega \cap E_{\mathrm{far}}) \le \bigl((1 + 5 G_{\mathrm{far}})\,P_{\mathrm{eucl}, E}\bigr)^{n/(n - 1)}.
+\]
+Splitting $\Omega \cap E_{\mathrm{ext}} \subset (\Omega \cap E_{\mathrm{ext}} \cap \{|x_{n - 1}| < 5\}) \cup (\Omega \cap E_{\mathrm{far}})$ (since every point with $|x_{n - 1}| \ge 5$ has $\rho_i > 17/12$ for all $i$) and using $\varphi = \sqrt{A}$ on $E_{\mathrm{ext}}$, $P_{\mathrm{eucl}, E} \le (\sqrt{A})^{-(n - 1)} P_E$, and $P_E \le 1$, we get:
+\[
+\begin{aligned}
+&C_{\mathrm{out}, \max} A^{-1/2} (\sqrt{A})^{n - 1} \sum_{i = 0}^{m - 1} \mathcal{L}^n(\Omega \cap \mathcal{A}_i(4/3, 17/12)) + 2 \Lambda(A) \int_{\Omega \cap E_{\mathrm{ext}}} \varphi^n\,dx \\
+&\le 5 C_{\mathrm{out}, \max} A^{-1/2} P_E + \frac{16}{7 A} (\sqrt{A})^n \left(5 (\sqrt{A})^{-(n - 1)} P_E + (1 + 5 G_{\mathrm{far}})^{n/(n - 1)} (\sqrt{A})^{-n} P_E^{n/(n - 1)}\right) \\
+&\le \left(\bigl(5 C_{\mathrm{out}, \max} + \tfrac{80}{7}\bigr) A^{-1/2} + C_{\mathrm{gn}} A^{-1}\right) P_E \le \frac{1}{4} P_E,
+\end{aligned}
+\]
+since $P_E^{n/(n - 1)} \le P_E$ (for $P_E \in [0, 1]$), $A \ge (40(5 C_{\mathrm{out}, \max} + 20))^2 + 1$, and $A \ge 40 C_{\mathrm{gn}} + 1$.
+
+\textbf{Step 2 (Single combined $C_c^\infty$ test field).} For any $\varepsilon > 0$, select $Z_i$ from Proposition~4.2(4) (active for $i \in S$, inactive for $i \notin S$), near-optimal subunit fields $X_i \in C_c^\infty(\Omega_{i, 3/4}, \mathbb{R}^n)$ with $\int_\Omega \mathrm{div}(X_i) \ge P_{K, i} - \varepsilon$, and $X_E \in C_c^\infty(E_{\mathrm{ext}}, \mathbb{R}^n)$ with $\int_\Omega \mathrm{div}(X_E) \ge P_E - \varepsilon$, and set
+\[
+Z_{\mathrm{tot}} = \sum_{i = 0}^{m - 1} Z_i + \frac{1}{2} \sum_{i = 0}^{m - 1} X_i + \frac{1}{2} X_E \in C_c^\infty(\mathbb{R}^n, \mathbb{R}^n).
+\]
+Because the supports of $Z_0, \ldots, Z_{m - 1}$ lie in the pairwise disjoint annuli $\mathcal{A}_i(1/2, 17/12)$ and the open sets $\Omega_{0, 3/4}, \ldots, \Omega_{m - 1, 3/4}, E_{\mathrm{ext}}$ are pairwise disjoint, at every $x \in \mathbb{R}^n$: on $\Omega_{i, 3/4}$ we have $\|Z_{\mathrm{tot}}(x)\| \le \|Z_i(x)\| + \frac{1}{2} \|X_i(x)\| \le \frac{1}{2} \varphi^{n - 1} + \frac{1}{2} \varphi^{n - 1} = \varphi^{n - 1}$; on $\{3/4 \le \rho_i \le 4/3\}$ all $X_j$ and $X_E$ vanish, so $\|Z_{\mathrm{tot}}(x)\| = \|Z_i(x)\| \le \varphi^{n - 1}$; and on $E_{\mathrm{ext}}$ at most one $Z_i$ is nonzero with $\|Z_i(x)\| \le \frac{1}{2} \varphi^{n - 1}$, so $\|Z_{\mathrm{tot}}(x)\| \le \frac{1}{2} \varphi^{n - 1} + \frac{1}{2} \|X_E(x)\| \le \varphi^{n - 1}$. Hence $P \ge \int_\Omega \mathrm{div}(Z_{\mathrm{tot}})\,dx$; sending $\varepsilon \to 0^+$ and applying Step 1 together with the core estimates $\frac{B_i^{n - 1}}{4 C_{\mathrm{core}, i}} \mathcal{L}^n(K_i \setminus \Omega) \le \frac{1}{4} P_{K, i}$ ($i \in S$) and $2 \Lambda(A) \int_{\Omega \cap K_i} \varphi^n \le \frac{1}{4} P_{K, i}$ ($i \notin S$) leaves $\frac{1}{4} \sum_i P_{K, i} + \frac{1}{4} P_E \ge 0$ to spare and gives the master calibration inequality
+\[
+\begin{aligned}
+&P \ge \sum_{i \in S} w_i + \Lambda(A)\left(\sum_{i = 0}^{m - 1} \int_{\Omega \cap \mathcal{A}_i(r_{\mathrm{in}, i}, 4/3)} \varphi^n - \sum_{i \in S} \int_{\mathcal{A}_i(r_{\mathrm{in}, i}, 1)} \varphi^n\right) \\ &\quad + \Lambda(A) \sum_{i \in S} \int_{(\Omega \triangle \Omega_{i, 1}) \cap \mathcal{A}_i(r_{\mathrm{in}, i}, 4/3)} |\sigma(\rho_i - 1)|\,\varphi^n \\
+&\quad + \Lambda(A) \sum_{i \in S} \int_{K_i \setminus \Omega} \varphi^n + \Lambda(A) \sum_{i \notin S} \int_{\Omega \cap (K_i \cup \mathcal{A}_i(r_{\mathrm{in}, i}, 4/3))} \varphi^n + \Lambda(A) \int_{\Omega \cap E_{\mathrm{ext}}} \varphi^n,
+\end{aligned}
+\]
+where we absorbed the extra $\Lambda(A) \int_{K_i \setminus \Omega} \varphi^n \le \frac{1}{8} P_{K, i}$ ($i \in S$) into the remaining $\frac{1}{4} P_{K, i}$ (leaving $\frac{1}{8} P_{K, i} \ge 0$) and split each of $2 \Lambda(A) \int_{\Omega \cap (K_i \cup \mathcal{A}_i)} \varphi^n$ ($i \notin S$) and $2 \Lambda(A) \int_{\Omega \cap E_{\mathrm{ext}}} \varphi^n$ into one copy for $\mathrm{Vol}_g(\Omega)$ and one copy for quantitative bulk stability.
+
+\textbf{Step 3 (Elimination of overweight subsets and exact stability identity).} Dropping all nonnegative terms except $-\Lambda(A) \sum_{i \in S} \int_{\mathcal{A}_i(r_{\mathrm{in}, i}, 1)} \varphi^n \ge -m \cdot \frac{\eta_{\mathrm{over}}}{2 m} = -\frac{1}{2} \eta_{\mathrm{over}}$ yields $1 \ge P \ge \sum_{i \in S} w_i - \frac{1}{2} \eta_{\mathrm{over}}$. If $W_S := \sum_{i \in S} w_i > 1$, then $W_S \ge 1 + \eta_{\mathrm{over}}$ by definition of $\eta_{\mathrm{over}}$, giving $1 \ge 1 + \frac{1}{2} \eta_{\mathrm{over}}$, a contradiction. Thus $W_S \le 1$.
+
+Next, partition $\mathbb{R}^n$ (up to the $2 m$ Lebesgue-null hypersurfaces $\Sigma_{i, r_{\mathrm{in}, i}}$ and $\Sigma_{i, 4/3}$) into $\bigsqcup_{i = 0}^{m - 1} (K_i \sqcup \mathcal{A}_i(r_{\mathrm{in}, i}, 4/3)) \sqcup E_{\mathrm{ext}}$, and recall that $\int_{K_i} \varphi^n + \int_{\mathcal{A}_i(r_{\mathrm{in}, i}, 1)} \varphi^n = \int_{\Omega_{i, 1}} \varphi^n = w_i A$. Adding and subtracting $\Lambda(A) \sum_{i \in S} \int_{\Omega \cap K_i} \varphi^n$ converts the first bracket plus the core and exterior integrals into $\Lambda(A)\bigl(\mathrm{Vol}_g(\Omega) - W_S A\bigr) + \int_{\Omega \triangle \Omega_S} \Lambda(A) w_{\mathrm{stab}}\,dx$, where $w_{\mathrm{stab}}(x) = w_{\mathrm{raw}}(x) \varphi(x)^n$ with $w_{\mathrm{raw}}(x) = \min(1, |\sigma(\rho_i(x) - 1)|)$ on $\mathcal{A}_i(r_{\mathrm{in}, i}, 4/3)$ and $w_{\mathrm{raw}}(x) = 1$ on $E_{\mathrm{ext}} \cup \bigcup_i K_i$ (since $w_{\mathrm{raw}} \le 1$ pointwise on every inactive annulus $\mathcal{A}_i(r_{\mathrm{in}, i}, 4/3)$ with $i \notin S$, where $\Omega \triangle \Omega_S$ coincides with $\Omega$ and the doubled factor $2 \Lambda(A)$ supplies one copy of $\Lambda(A) \varphi^n$ to $\mathrm{Vol}_g(\Omega)$ and a second copy $\Lambda(A) \varphi^n \ge \Lambda(A) w_{\mathrm{stab}}$ to the stability integral). Dividing by $\Lambda(A) = \frac{8}{7 A}$ and rearranging yields
+\[
+A - \mathrm{Vol}_g(\Omega) \ge \frac{1 - W_S}{8}\,A + \frac{7 A}{8}(1 - P) + \int_{\Omega \triangle \Omega_S} w_{\mathrm{stab}}(x)\,dx,
+\]
+because $A - W_S A - \frac{7 A}{8}(1 - W_S) = \frac{1 - W_S}{8} A \ge 0$ (the exact reason for choosing $\Lambda = \frac{8}{7 A} > \frac{1}{A}$). Since all three terms on the right are nonnegative, $\mathrm{Vol}_g(\Omega) \le A$. Setting $w_{\mathrm{out}}(x) = \min\bigl(1, \frac{\eta_{\mathrm{under}}}{16}\bigr) w_{\mathrm{stab}}(x)$ (which is measurable, nonnegative, and strictly positive outside the Lebesgue-null union $\bigcup_{i = 0}^{m - 1} (\Sigma_{i, r_{\mathrm{in}, i}} \cup \Sigma_{i, 1} \cup \Sigma_{i, 4/3})$):
+
+\begin{itemize}[leftmargin=1.6em]
+\item if $W_S = 1$, then $\int_{\Omega \triangle \Omega_S} w_{\mathrm{out}} \le \int_{\Omega \triangle \Omega_S} w_{\mathrm{stab}} \le A - \mathrm{Vol}_g(\Omega)$;
+\item if $W_S < 1$, then $1 - W_S \ge \eta_{\mathrm{under}}$, and since $w_{\mathrm{stab}} \le \varphi^n$, $\int_{\Omega \triangle \Omega_{S_0}} w_{\mathrm{out}} \le \frac{\eta_{\mathrm{under}}}{16}\bigl(\mathrm{Vol}_g(\Omega) + \mathrm{Vol}_g(\Omega_{S_0})\bigr) \le \frac{\eta_{\mathrm{under}}}{8} A \le \frac{1 - W_S}{8} A \le A - \mathrm{Vol}_g(\Omega)$.
+\end{itemize}
+
+If $\mathrm{Vol}_g(\Omega) = A$, all three nonnegative terms vanish: $W_S = 1$, $P = 1$, and $\int_{\Omega \triangle \Omega_S} w_{\mathrm{stab}} = 0$, whence $\mathcal{L}^n(\Omega \triangle \Omega_S) = 0$ because $w_{\mathrm{stab}} > 0$ almost everywhere. Finally, if $P$ is a compact embedded smooth hypersurface with bounded region $\Omega$, $\mathrm{Area}_g(P) \le 1$, and $\mathrm{Vol}_g(\Omega) = A$, Proposition~2.2(2) yields $1 = \mathrm{Per}_g(\Omega) \le \mathrm{Area}_g(P) \le 1$, hence $\mathrm{Per}_g(\Omega) = \mathrm{Area}_g(P) = 1$ and $\Omega = \mathrm{int}(\overline{\Omega})$; since $\Omega_S$ is also regular open with $\partial \Omega_S = P_S$, Proposition~2.2(3) implies $\Omega = \Omega_S$ and $P = \partial \Omega = \partial \Omega_S = P_S$.
+\end{proof}
+
+\subsection{Deduction of Theorems 1.1--1.5}
+
+All five main results now follow immediately by specializing the well list $(W_0, \ldots, W_{m - 1})$ in Theorem~4.3 (taking $\ell = 1$):
+
+\begin{itemize}[leftmargin=1.6em]
+\item \textbf{Theorem~1.1 ($n \ge 3$):} Set $m = 2$, $W_0 = (0, 1)$ (sphere $\Sigma_{0, 1} \cong S^{n - 1}$), and $W_1 = (1, 1)$ (product $\Sigma_{1, 1} \cong S^1 \times S^{n - 2}$, valid since $1 + 2 \le n$). The unit-weight subsets of $\{0, 1\}$ are precisely $\{0\}$ and $\{1\}$ (as $\emptyset$ has sum $0$ and $\{0, 1\}$ has sum $2$, with $\eta_{\mathrm{over}} = \eta_{\mathrm{under}} = 1$). Proposition~3.1(3) gives $S^{n - 1} \not\cong S^1 \times S^{n - 2}$ (as $1 < n - 1$ and $n - 2 < n - 1$), and Lemma~4.1(1) gives connectedness and unique bounded complement regions.
+\item \textbf{Theorem~1.2 ($n = 2$) and Corollary~1.3 ($n \ge 2$):} Part (1) is Proposition~3.2. For part (2), set $m = 3$, $W_0 = (0, 1)$, $W_1 = (0, 1/2)$, and $W_2 = (0, 1/2)$ (with $\eta_{\mathrm{over}} = \eta_{\mathrm{under}} = 1/2$). The unit-weight subsets of $\{0, 1, 2\}$ are precisely $\{0\}$ (giving connected $M = \Sigma_{0, 1} \cong S^1$) and $\{1, 2\}$ (giving disconnected $N = \Sigma_{1, 1} \sqcup \Sigma_{2, 1} \cong S^1 \sqcup S^1$), which are non-homeomorphic since $M$ is connected and $N$ is not. Combining Theorem~1.2(2) for $n = 2$ with Theorem~1.1 for $n \ge 3$ yields Corollary~1.3.
+\item \textbf{Theorem~1.4 ($n \ge 3$):} Set $m = K = \lfloor (n + 1)/2 \rfloor = 1 + \lfloor (n - 1)/2 \rfloor$, $W_0 = (0, 1)$, and $W_j = (j, 1)$ for $1 \le j \le K - 1$ (since $2 j \le n - 1$ implies $j + 2 \le n$ and $j \le n - 1 - j$). The unit-weight subsets are strictly the singletons $\{j\}$ ($0 \le j \le K - 1$), yielding connected $\Sigma_0 \cong S^{n - 1}$ and $\Sigma_j \cong S^j \times S^{n - 1 - j}$ ($1 \le j \le K - 1$), pairwise non-homeomorphic by Proposition~3.1(3), with CMC stationarity, quadratic stability, and complete rigidity by Theorem~4.3.
+\item \textbf{Theorem~1.5 ($n \ge 2$, $k \ge 2$):} Take the first $k - 1$ primes $p_1 < \ldots < p_{k - 1}$, set $m = 1 + \sum_{j = 1}^{k - 1} p_j$, and set $W_i = (0, w_i)$ with the weights of Lemma~3.3. By Lemma~3.3(2), the unit-weight subsets of $\{0, \ldots, m - 1\}$ are strictly $S_0, S_1, \ldots, S_{k - 1}$, giving $M_r = \bigsqcup_{i \in S_r} \Sigma_{i, 1}$ with $|S_0| = 1$ and $|S_j| = p_j$ spherical components ($1 \le j \le k - 1$), pairwise non-homeomorphic by Proposition~3.1(4) and exhaustive by Theorem~4.3(4).
+\end{itemize}
+
+\section{Explicit Numerical Illustration of the Calibration Profiles}
+
+To illustrate how benign the calibration margins of Proposition~4.2 and Theorem~4.3 already are at moderate $A$, Table~1 evaluates all eleven distinct unit-weight well types $(n, p)$ across dimensions $n = 2, 3, 4, 5, 6$ (with $p = 0$ corresponding to $S^{n - 1}$ and $1 \le p \le \lfloor (n - 1)/2 \rfloor$ to $S^p \times S^{n - 1 - p}$) using the exact parameters of Section~4.2: $w = 1$, $R_0 = 3$, $A = 10{,}000$, $\Lambda = \frac{8}{7 A} = \frac{1}{8750} \approx 1.14286 \times 10^{-4}$, flat exterior plateau $\sqrt{A} = 100$, neck quadratic coefficient $4$, core radius $3/4$, neck $[7/8, 5/4]$, outer radius $4/3$, and gauge $\sigma(t) = t^3 / \sqrt{t^2 + 1}$ (in the unsmoothed limit $r_{\mathrm{in}} \uparrow 3/4$). We report the angular measure $|\Theta|$, exact core volume $\mathcal{L}^n(\Omega_{3/4})$, solved core plateau $B$ (with $\int_{\Omega_1} \varphi_{A, B}^n = 10{,}000$), minimum inner active flux ratio $\min_{|\eta| \le 1} U(3/4, \eta) / a_0$, maximum active calibration norm $\max_{|r - 1| \ge 0.01, |\eta| \le 1} |Y^{\mathrm{act}}|_g$ on $[3/4, 4/3] \setminus (0.99, 1.01)$ (where $|Y|_g = |U| / (\Phi^{n - 1} J)$, compared with the quadratic neck value $1 / (1 + 4 \cdot 0.01^2) \approx 0.9996002$), maximum active norm on the outer transition $[5/4, 4/3]$ (compared with $1 / (1 + 1/4) = 4/5 = 0.80000$), and maximum doubled inactive calibration norm $\max_{r \in [3/4, 4/3], |\eta| \le 1} |Y^{\mathrm{in}}|_g$ (with $U^{\mathrm{in}}(r, \eta) = 2 \Lambda \int_{3/4}^r \Phi^n J\,ds$). Every entry is strictly below $1$ with wide room to spare.
+
+\begin{table}[htbp]
+\centering
+\caption{Single-well calibration profiles across dimensions $2 \le n \le 6$ at $A = 10{,}000$, $\Lambda = 8 / (7 A)$, $\sqrt{A} = 100$, $w = 1$, and $R_0 = 3$. In $n = 3, 4$ the two rows give the connected co-minimizer pairs of Theorem~1.1; in $n = 5, 6$ the three rows give the connected sphere-product triples of Theorem~1.4.}
+\label{tab:profiles}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+$(n, p)$ & Topology & $\lvert\Theta\rvert$ & $\mathcal{L}^n(\Omega_{3/4})$ & $B$ & $\min U(\tfrac{3}{4})/a_0$ & $\max_{\lvert r-1\rvert \ge 0.01} \lvert Y^{\mathrm{act}}\rvert_g$ & $\max_{[\frac{5}{4},\frac{4}{3}]} \lvert Y^{\mathrm{act}}\rvert_g$ & $\max_{[\frac{3}{4},\frac{4}{3}]} \lvert Y^{\mathrm{in}}\rvert_g$ \\
+\midrule
+$(2, 0)$ & $S^1$ & $6.2832$ & $1.7671$ & $73.5990$ & $0.95179$ & $0.9996002$ & $0.80000$ & $0.09776$ \\
+$(3, 0)$ & $S^2$ & $12.5664$ & $1.7671$ & $17.3486$ & $0.91285$ & $0.9996002$ & $0.80000$ & $0.17666$ \\
+$(3, 1)$ & $S^1 \times S^1$ & $39.4784$ & $33.3099$ & $6.5827$ & $0.93074$ & $0.9996002$ & $0.80000$ & $0.14040$ \\
+$(4, 0)$ & $S^3$ & $19.7392$ & $1.5614$ & $8.6832$ & $0.87327$ & $0.9996002$ & $0.80000$ & $0.25682$ \\
+$(4, 1)$ & $S^1 \times S^2$ & $78.9568$ & $33.3099$ & $4.0733$ & $0.88423$ & $0.9996002$ & $0.80000$ & $0.23464$ \\
+$(5, 0)$ & $S^4$ & $26.3189$ & $1.2491$ & $5.8463$ & $0.83428$ & $0.9996002$ & $0.80000$ & $0.33580$ \\
+$(5, 1)$ & $S^1 \times S^3$ & $124.0251$ & $29.4317$ & $3.1293$ & $0.83669$ & $0.9996002$ & $0.80000$ & $0.33095$ \\
+$(5, 2)$ & $S^2 \times S^2$ & $157.9137$ & $202.3577$ & $2.1413$ & $0.84856$ & $0.9996002$ & $0.80000$ & $0.30690$ \\
+$(6, 0)$ & $S^5$ & $31.0063$ & $0.9197$ & $4.5531$ & $0.79633$ & $0.9996002$ & $0.80000$ & $0.41266$ \\
+$(6, 1)$ & $S^1 \times S^4$ & $165.3668$ & $23.5454$ & $2.6682$ & $0.78950$ & $0.9996002$ & $0.80000$ & $0.42652$ \\
+$(6, 2)$ & $S^2 \times S^3$ & $248.0502$ & $178.4299$ & $1.9143$ & $0.79101$ & $0.9996002$ & $0.80000$ & $0.42349$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~2 records the combinatorial parameters of the prime-cluster construction of Lemma~3.3 and Theorem~1.5 for multiplicities $k = 2, \ldots, 7$: total well count $m = 1 + \sum_{j = 1}^{k - 1} p_j$, exact subset-sum gaps $\eta_{\mathrm{over}}$ and $\eta_{\mathrm{under}}$ (note that $\eta_{\mathrm{under}}$ is strictly larger than $1 / \prod_{j = 1}^{k - 1} p_j$ for every $k \ge 4$ because the congruence residues of $-1 \bmod p_j$ sum to more than $1$), extremal non-unit subset sums achieving $1 + \eta_{\mathrm{over}}$ and $1 - \eta_{\mathrm{under}}$, and the resulting stability weight scale $c_{\mathrm{wt}} = \min(1, \eta_{\mathrm{under}} / 16)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact overweight and underweight subset-sum gaps among all $2^m$ subsets for the prime-weighted cluster co-minimizer metrics of Theorem~1.5 ($2 \le k \le 7$). In every case, exactly $k$ subsets out of $2^m$ achieve unit total weight.}
+\label{tab:prime-clusters}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rlrrlrlr@{}}
+\toprule
+$k$ & Primes & $m$ & $\eta_{\mathrm{over}}$ & Overweight witness & $\eta_{\mathrm{under}}$ & Underweight witness & $c_{\mathrm{wt}}$ \\
+\midrule
+$2$ & $(2)$ & $3$ & $1/2$ & $1 + 1/2$ & $1/2$ & $1/2$ & $1/32$ \\
+$3$ & $(2, 3)$ & $6$ & $1/6$ & $1/2 + 2/3$ & $1/6$ & $1/2 + 1/3$ & $1/96$ \\
+$4$ & $(2, 3, 5)$ & $11$ & $1/30$ & $1/2 + 1/3 + 1/5$ & $1/15$ & $1/3 + 3/5$ & $1/240$ \\
+$5$ & $(2, 3, 5, 7)$ & $18$ & $1/105$ & $2/3 + 1/5 + 1/7$ & $1/70$ & $1/2 + 1/5 + 2/7$ & $1/1120$ \\
+$6$ & $(2, 3, 5, 7, 11)$ & $29$ & $1/1155$ & $1/3 + 1/5 + 2/7 + 2/11$ & $1/385$ & $2/5 + 1/7 + 5/11$ & $1/6160$ \\
+$7$ & $(2, 3, 5, 7, 11, 13)$ & $42$ & $1/5005$ & $1/5 + 1/7 + 3/11 + 5/13$ & $1/1001$ & $2/7 + 7/11 + 1/13$ & $1/16016$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification in Lean 4}
+
+All definitions, geometric measure theory and Sobolev--Poincare foundations, topological invariants, two-dimensional classification, multi-well calibration estimates, and main theorems of this paper have been completely formalized and machine-checked in Lean 4 using Mathlib, within the namespace \leandecl{Mathoverflow477492}. Every exported theorem contains zero unproved assumptions and depends exclusively on Lean's three standard foundational axioms (\leandecl{propext}, \leandecl{Classical.choice}, and \leandecl{Quot.sound}).
+
+To guarantee faithfulness to the geometric problem without hidden coordinate shortcuts, all seven foundational geometric primitives---\leandecl{IsSmoothRiemannianMetric} at line \leandecl{#L53}, the embedded hypersurface predicate \leandecl{IsCompactEmbeddedHypersurface} at line \leandecl{#L96}, the complement-region predicate \leandecl{IsBoundedComplementRegion} at line \leandecl{#L103}, the density \leandecl{hypersurfaceAreaDensity} at line \leandecl{#L121}, the hypersurface area \leandecl{riemannianHypersurfaceArea} at line \leandecl{#L128}, the region volume \leandecl{riemannianVolume} at line \leandecl{#L135}, and the perimeter \leandecl{riemannianDeGiorgiPerimeter} at line \leandecl{#L163}---are formulated for arbitrary smooth Riemannian metric tensors $g : \mathbb{R}^n \to \mathrm{Mat}_n(\mathbb{R})$ (not restricted to conformal metrics), with \leandecl{riemannianHypersurfaceArea} integrating $\sqrt{\langle \nu, \mathrm{adj}(g(x))\,\nu \rangle}$ against normalized Euclidean $(n - 1)$-dimensional Hausdorff measure and proved pointwise equal to the intrinsic tangent Gram determinant in \leandecl{hypersurfaceAreaDensity_eq_gram_det} (\leandecl{#L422}). Table~3 maps the principal definitions and theorems of the paper to their machine-checked declarations in sequential source order.
+
+\begin{table}[htbp]
+\centering
+\caption{Principal machine-verified declarations in \leandecl{Mathoverflow477492.lean} (namespace \leandecl{Mathoverflow477492}), listed in source order.}
+\label{tab:declarations}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3in}r>{\raggedright\arraybackslash}p{3.52in}@{}}
+\toprule
+Declaration & Line & Mathematical content \\
+\midrule
+\leandecl{IsSmoothRiemannianMetric} & \leandecl{#L53} & Smooth positive-definite Riemannian metric tensor on $\mathbb{R}^n$ \\
+\leandecl{IsUniformlyEllipticMetric} & \leandecl{#L60} & Global two-sided uniform ellipticity $c_1^2 \|v\|^2 \le \langle v, g v \rangle \le c_2^2 \|v\|^2$ \\
+\leandecl{IsFlatOutsideCompact} & \leandecl{#L69} & Metric equal to $c^2 I_n$ outside a compact ball \\
+\leandecl{riemannianDist} & \leandecl{#L88} & Intrinsic Riemannian distance via $C^1$ curve lengths \\
+\leandecl{IsCompactEmbeddedHypersurface} & \leandecl{#L96} & Compact embedded $C^\infty$ hypersurface via regular local zero sets \\
+\leandecl{HasUniqueBoundedComplementRegion} & \leandecl{#L108} & Existence and uniqueness of bounded open $\Omega$ with $\partial \Omega = P$ \\
+\leandecl{riemannianHypersurfaceArea} & \leandecl{#L128} & Intrinsic $(n - 1)$-volume $\int_P \sqrt{\langle \nu, \mathrm{adj}(g) \nu \rangle}\,d\mathcal{H}^{n - 1}$ \\
+\leandecl{riemannianVolume} & \leandecl{#L135} & Intrinsic $n$-volume $\int_\Omega \sqrt{\det g}\,dx$ \\
+\leandecl{riemannianDeGiorgiPerimeter} & \leandecl{#L163} & Global Riemannian De Giorgi distributional perimeter $\mathrm{Per}_g(\Omega)$ \\
+\leandecl{IsIsoperimetricHypersurface} & \leandecl{#L171} & Smooth isoperimetricity among all hypersurfaces with $\mathrm{Area}_g(P) \le \ell$ \\
+\leandecl{IsCaccioppoliIsoperimetric} & \leandecl{#L186} & Caccioppoli isoperimetricity among bounded sets with $\mathrm{Per}_g(\Omega) \le \ell$ \\
+\leandecl{hypersurfaceAreaDensity_eq_gram_det} & \leandecl{#L422} & Lemma~2.1: cofactor density equals intrinsic tangent Gram determinant \\
+\leandecl{riemannianDist_biLipschitz_and_}\newline\hspace*{0.5em}\leandecl{complete} & \leandecl{#L518} & Bi-Lipschitz equivalence and completeness of $(\mathbb{R}^n, d_g)$ \\
+\leandecl{conformal_deGiorgiPerimeter_le_}\newline\hspace*{0.5em}\leandecl{hypersurfaceArea} & \leandecl{#L1135} & Proposition~2.2(2): $\mathrm{Per}_g(\Omega) \le \mathrm{Area}_g(P)$ and regular-open equality \\
+\leandecl{eq_of_regularOpen_symmDiff_volume_}\newline\hspace*{0.5em}\leandecl{zero} & \leandecl{#L1323} & Proposition~2.2(3): literal equality from regular-open null difference \\
+\leandecl{exists_smooth_approx_of_}\newline\hspace*{0.5em}\leandecl{euclideanRelativePerimeter} & \leandecl{#L1562} & Proposition~2.3(1): interior smooth approximation of relative perimeter \\
+\leandecl{gagliardo_nirenberg_smooth} & \leandecl{#L1702} & Proposition~2.3(2): global Gagliardo--Nirenberg inequality via Loomis--Whitney \\
+\leandecl{ball_chain_relative_poincare} & \leandecl{#L1908} & Proposition~2.3(3): chained-ball relative Poincare inequality \\
+\leandecl{exterior_ray_volume_le_perimeter} & \leandecl{#L1976} & Proposition~2.3(4): unconditional exterior slab ray inequality \\
+\leandecl{sphere_map_nullhomotopic_of_lt} & \leandecl{#L2267} & Proposition~3.1(1): every continuous map $S^k \to S^m$ ($k < m$) is nullhomotopic \\
+\leandecl{sphere_id_not_nullhomotopic} & \leandecl{#L2473} & Proposition~3.1(2): $\mathrm{id}_{S^k}$ ($k \ge 1$) is not nullhomotopic \\
+\leandecl{sphere_not_homeo_sphere_prod} & \leandecl{#L2537} & Proposition~3.1(3): $S^d \not\cong S^p \times S^q$ for $1 \le p, q < d$ \\
+\leandecl{sphere_prod_not_homeo_of_lt} & \leandecl{#L2549} & Proposition~3.1(3): $S^{p_1} \times S^{q_1} \not\cong S^{p_2} \times S^{q_2}$ for $1 \le p_1 < p_2 \le q_2$ \\
+\leandecl{exists_prime_cluster_weights} & \leandecl{#L2667} & Lemma~3.3: prime-weighted cluster subset-sum uniqueness \\
+\leandecl{connected_compact_hypersurface_dim2_}\newline\hspace*{0.5em}\leandecl{homeo_circle} & \leandecl{#L3235} & Proposition~3.2: connected compact embedded curves in $\mathbb{R}^2$ are $\cong S^1$ \\
+\leandecl{connected_isoperimetric_}\newline\hspace*{0.5em}\leandecl{nonuniqueness} & \leandecl{#L6994} & Theorem~1.1: connected non-uniqueness, stability, and rigidity for $n \ge 3$ \\
+\leandecl{dimension_two_isoperimetric_}\newline\hspace*{0.5em}\leandecl{dichotomy} & \leandecl{#L7097} & Theorem~1.2: complete $n = 2$ connected/disconnected dichotomy and rigidity \\
+\leandecl{mathoverflow_477492} & \leandecl{#L7174} & Corollary~1.3: full resolution of MathOverflow 477492 for all $n \ge 2$ \\
+\leandecl{connected_sphere_product_}\newline\hspace*{0.5em}\leandecl{cominimizer_family} & \leandecl{#L7212} & Theorem~1.4: $\lfloor (n + 1)/2 \rfloor$ connected sphere-product co-minimizers \\
+\leandecl{arbitrary_multiplicity_cluster_}\newline\hspace*{0.5em}\leandecl{cominimizers} & \leandecl{#L7302} & Theorem~1.5: $k$ prime-cluster co-minimizers for all $n \ge 2$, $k \ge 2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{RCBM08}
+
+\bibitem[FMP08]{FMP08}
+N. Fusco, F. Maggi, and A. Pratelli, \emph{The sharp quantitative isoperimetric inequality}, Ann. of Math. (2) \textbf{168} (2008), no. 3, 941--980. \url{https://doi.org/10.4007/annals.2008.168.941}.
+
+\bibitem[GNP09a]{GNP09a}
+R. Grimaldi, S. Nardulli, and P. Pansu, \emph{Differentiability of the isoperimetric profile and topology of analytic Riemannian manifolds}, C. R. Math. Acad. Sci. Paris \textbf{347} (2009), no. 5--6, 293--297. \url{https://doi.org/10.1016/j.crma.2009.01.003}.
+
+\bibitem[GNP09b]{GNP09b}
+R. Grimaldi, S. Nardulli, and P. Pansu, \emph{Semianalyticity of isoperimetric profiles}, Differential Geom. Appl. \textbf{27} (2009), no. 3, 393--398. \url{https://doi.org/10.1016/j.difgeo.2008.10.022}.
+
+\bibitem[GP07]{GP07}
+R. Grimaldi and P. Pansu, \emph{Calibrations and isoperimetric profiles}, Amer. J. Math. \textbf{129} (2007), no. 2, 315--350. \url{https://doi.org/10.1353/ajm.2007.0010}.
+
+\bibitem[HL82]{HL82}
+R. Harvey and H. B. Lawson, Jr., \emph{Calibrated geometries}, Acta Math. \textbf{148} (1982), 47--157. \url{https://doi.org/10.1007/BF02392726}.
+
+\bibitem[HHM99]{HHM99}
+H. Howards, M. Hutchings, and F. Morgan, \emph{The isoperimetric problem on surfaces}, Amer. Math. Monthly \textbf{106} (1999), no. 5, 430--439. \url{https://doi.org/10.1080/00029890.1999.12005065}.
+
+\bibitem[LM94]{LM94}
+G. Lawlor and F. Morgan, \emph{Paired calibrations applied to soap films, immiscible fluids, and surfaces or networks minimizing other norms}, Pacific J. Math. \textbf{166} (1994), no. 1, 55--83. \url{https://doi.org/10.2140/pjm.1994.166.55}.
+
+\bibitem[LW49]{LW49}
+L. H. Loomis and H. Whitney, \emph{An inequality related to the isoperimetric inequality}, Bull. Amer. Math. Soc. \textbf{55} (1949), no. 10, 961--962. \url{https://doi.org/10.1090/S0002-9904-1949-09320-5}.
+
+\bibitem[Mag12]{Mag12}
+F. Maggi, \emph{Sets of Finite Perimeter and Geometric Variational Problems: An Introduction to Geometric Measure Theory}, Cambridge Stud. Adv. Math., vol. 135, Cambridge Univ. Press, Cambridge, 2012. \url{https://doi.org/10.1017/CBO9781139108133}.
+
+\bibitem[Mil78]{Mil78}
+J. Milnor, \emph{Analytic proofs of the ``hairy ball theorem'' and the Brouwer fixed point theorem}, Amer. Math. Monthly \textbf{85} (1978), no. 7, 521--524. \url{https://doi.org/10.1080/00029890.1978.11994635}.
+
+\bibitem[MHH00]{MHH00}
+F. Morgan, M. Hutchings, and H. Howards, \emph{The isoperimetric problem on surfaces of revolution of decreasing Gauss curvature}, Trans. Amer. Math. Soc. \textbf{352} (2000), no. 11, 4889--4909. \url{https://doi.org/10.1090/S0002-9947-00-02482-X}.
+
+\bibitem[Nar14]{Nar14}
+S. Nardulli, \emph{Generalized existence of isoperimetric regions in non-compact Riemannian manifolds and applications to the isoperimetric profile}, Asian J. Math. \textbf{18} (2014), no. 1, 1--28. \url{https://doi.org/10.4310/AJM.2014.v18.n1.a1}.
+
+\bibitem[Ped04]{Ped04}
+R. H. L. Pedrosa, \emph{The isoperimetric problem in spherical cylinders}, Ann. Global Anal. Geom. \textbf{26} (2004), no. 4, 333--354. \url{https://doi.org/10.1023/B:AGAG.0000047528.20962.e2}.
+
+\bibitem[PR99]{PR99}
+R. H. L. Pedrosa and M. Ritore, \emph{Isoperimetric domains in the Riemannian product of a circle with a simply connected space form and applications to free boundary problems}, Indiana Univ. Math. J. \textbf{48} (1999), no. 4, 1357--1394. \url{https://doi.org/10.1512/iumj.1999.48.1614}.
+
+\bibitem[Rit01]{Rit01}
+M. Ritore, \emph{Constant geodesic curvature curves and isoperimetric domains in rotationally symmetric surfaces}, Comm. Anal. Geom. \textbf{9} (2001), no. 5, 1093--1138. \url{https://doi.org/10.4310/CAG.2001.v9.n5.a5}.
+
+\bibitem[Rit23]{Rit23}
+M. Ritore, \emph{Isoperimetric Inequalities in Riemannian Manifolds}, Progr. Math., vol. 348, Birkhauser/Springer, Cham, 2023. \url{https://doi.org/10.1007/978-3-031-37901-7}.
+
+\bibitem[RCBM08]{RCBM08}
+C. Rosales, A. Canete, V. Bayle, and F. Morgan, \emph{On the isoperimetric problem in Euclidean space with density}, Calc. Var. Partial Differential Equations \textbf{31} (2008), no. 1, 27--46. \url{https://doi.org/10.1007/s00526-007-0104-y}.
+
+\bibitem[Tag24]{Tag24}
+Ali Taghavi, \emph{Is isoperimetric hypersurface unique up to homeomorphism?}, MathOverflow question 477492 (asked August 23, 2024, 23:25:07 UTC; edited August 30, 2024, 20:54:37 UTC; comment by Otis Chodosh, August 23, 2024, 23:51:32 UTC). \url{https://mathoverflow.net/questions/477492}.
+
+\end{thebibliography}
+
+\end{document}

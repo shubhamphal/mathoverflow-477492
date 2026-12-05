@@ -1,0 +1,339 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Topological Non-Uniqueness, Quantitative Calibration, and Complete Rigidity of Isoperimetric Hypersurfaces (MathOverflow 477492)"
+  description: >-
+    Unconditional Lean 4 resolution of MathOverflow question 477492 ("Is
+    isoperimetric hypersurface unique up to homeomorphism?", posed on August 23,
+    2024 by Ali Taghavi) across every dimension n >= 2, accompanied by the AMS
+    LaTeX paper in paper/mathoverflow_477492.tex. Via a zero-limit harmonic-mean
+    multi-well conformal divergence calibration on R^n, we construct smooth,
+    globally uniformly elliptic (metrically complete), flat-outside-compact
+    Riemannian metrics g = phi^2 g_eucl whose unique smooth and Caccioppoli
+    isoperimetric minimizers of equal (n - 1)-volume and equal enclosed
+    n-volume are connected non-homeomorphic hypersurfaces M ~= S^{n - 1} and
+    N ~= S^1 x S^{n - 2} for all n >= 3 (with quantitative weighted L^1
+    stability and literal point-set rigidity), establish the sharp n = 2
+    dichotomy (all connected curves homeomorphic to S^1 versus unique S^1 and
+    S^1 u S^1 co-minimizers), and construct single complete metrics realizing
+    floor((n + 1)/2) connected sphere-product co-minimizers (n >= 3, with CMC
+    stationarity and quadratic stability) and k pairwise non-homeomorphic
+    prime-cluster co-minimizers (all n >= 2, k >= 2).
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+  homepage: "https://github.com/shubhamphal/mathoverflow-477492"
+
+classification:
+  arxiv: ["math.AP", "math.DG", "math.GT", "math.MG"]
+  msc2020: ["49Q20", "53A10", "53C20", "57R40"]
+
+sources:
+  - title: "Topological Non-Uniqueness, Quantitative Calibration, and Complete Rigidity of Isoperimetric Hypersurfaces in Smooth Riemannian Metrics on Euclidean Space"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_477492.tex"
+    relationship: "other"
+    note: "Original zero-limit multi-well conformal calibration proofs resolving MathOverflow 477492 in every dimension n >= 2, including connected S^{n - 1} versus S^1 x S^{n - 2} non-uniqueness (n >= 3), the sharp n = 2 dichotomy, Caccioppoli optimality, quantitative weighted L^1 stability, literal point-set rigidity, floor((n + 1)/2) connected sphere-product co-minimizers, and arbitrary-k prime-cluster co-minimizers, formalized in Lean 4 with companion AMS LaTeX paper (paper/mathoverflow_477492.tex, paper/mathoverflow_477492.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Is isoperimetric hypersurface unique up to homeomorphism?"
+    contributors:
+      - name: "Ali Taghavi"
+        role: "problem-proposer"
+    id: "https://mathoverflow.net/questions/477492"
+    type: "web post"
+    location: "https://mathoverflow.net/questions/477492"
+    relationship: "background"
+    note: "MathOverflow question 477492 (posed August 23, 2024 by Ali Taghavi, edited August 30, 2024; comment by Otis Chodosh on August 23, 2024), asking whether R^n admits a smooth Riemannian metric with two non-homeomorphic compact isoperimetric hypersurfaces of equal (n - 1)-volume and maximal enclosed n-volume."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Calibrated geometries"
+    authors:
+      - "R. Harvey"
+      - "H. B. Lawson, Jr."
+    type: "paper"
+    location: "Acta Mathematica 148 (1982), 47-157 (doi:10.1007/BF02392726)"
+    relationship: "background"
+    note: "Classical calibration framework for area minimization, alongside Grimaldi-Pansu (2007, doi:10.1353/ajm.2007.0010) and Fusco-Maggi-Pratelli (2008, doi:10.4007/annals.2008.168.941) for isoperimetric calibrations and quantitative L^1 stability."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Sets of Finite Perimeter and Geometric Variational Problems: An Introduction to Geometric Measure Theory"
+    authors:
+      - "F. Maggi"
+    type: "book"
+    location: "Cambridge Studies in Advanced Mathematics, vol. 135, Cambridge University Press, 2012 (doi:10.1017/CBO9781139108133)"
+    relationship: "background"
+    note: "Background monograph on Caccioppoli sets, De Giorgi perimeter, and isoperimetric problems, developed from first principles in Mathoverflow477492.lean together with Ritore (2023, doi:10.1007/978-3-031-37901-7)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The isoperimetric problem in spherical cylinders"
+    authors:
+      - "R. H. L. Pedrosa"
+    type: "paper"
+    location: "Annals of Global Analysis and Geometry 26 (2004), no. 4, 333-354 (doi:10.1023/B:AGAG.0000047528.20962.e2)"
+    relationship: "background"
+    note: "Background on topological transitions of isoperimetric hypersurfaces in non-contractible product manifolds (with Pedrosa-Ritore 1999, doi:10.1512/iumj.1999.48.1614)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained formalization in Mathoverflow477492.lean (7,342
+    lines, 21 public definitions, 40 exported theorems) establishing intrinsic
+    Riemannian hypersurface area (cofactor and Gram-determinant equivalence),
+    volume, metric completeness, Riemannian De Giorgi perimeter, chart-level
+    Gauss-Green comparison and regular-open rigidity, global Gagliardo-Nirenberg
+    and chained-ball relative Poincare and exterior ray inequalities, elementary
+    homotopy separation of spheres and sphere products, 1D connected compact
+    curve classification in R^2, prime-weighted subset-sum uniqueness, and the
+    five main isoperimetric non-uniqueness, dichotomy, multiplicity, stability,
+    and literal point-set rigidity theorems across all dimensions n >= 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing differential-geometric and variational proof construction, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 6 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 477492; formalized from first principles over Mathlib without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents designed the zero-limit multi-well conformal calibration and stability proofs, wrote Mathoverflow477492.lean, and prepared paper/mathoverflow_477492.tex."
+
+fidelity:
+  divergences: >-
+    None. Smooth Riemannian metrics g : R^n -> Mat_n(R), compact embedded smooth
+    hypersurfaces, enclosed bounded complement regions, intrinsic Riemannian
+    (n - 1)-dimensional hypersurface volume (proved equal to the tangent
+    first-fundamental-form Gram determinant in hypersurfaceAreaDensity_eq_gram_det),
+    Riemannian n-volume, Riemannian De Giorgi perimeter, and topological
+    homeomorphism are formalized directly for general smooth metric tensors on
+    EuclideanSpace R (Fin n), matching MathOverflow 477492 verbatim and
+    strengthening it to complete flat-outside-compact metrics, connected
+    co-minimizers for all n >= 3, Caccioppoli competitors, quantitative L^1
+    stability, and literal point-set uniqueness.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and official comparator across all 40 exported theorems (zero sorry, zero decide tactic or native_decide, zero set_option or maxHeartbeats overrides, depending solely on propext, Classical.choice, and Quot.sound), independent numerical verification of all single-well calibration profiles and prime-cluster subset-sum gap tables, verbatim fidelity audit against MathOverflow 477492, and declaration-level alignment check against paper/mathoverflow_477492.tex."
+
+alignment:
+  namespace: "Mathoverflow477492"
+  statements:
+    - source: "Section 2.1 (paper/mathoverflow_477492.tex); uniqueness of Euclidean unit normal up to sign"
+      lean: "Mathoverflow477492.isUnitNormalAt_eq_or_eq_neg"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves any two Euclidean unit normals to a smooth hypersurface at a point coincide or are opposite."
+    - source: "Section 2.1 (paper/mathoverflow_477492.tex); existence of Euclidean unit normal at every hypersurface point"
+      lean: "Mathoverflow477492.exists_isUnitNormalAt_of_hypersurface"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves every point of a compact embedded smooth hypersurface admits a Euclidean unit normal via Riesz representation."
+    - source: "Section 2.1 (paper/mathoverflow_477492.tex); pointwise formula for cofactor hypersurface area density"
+      lean: "Mathoverflow477492.hypersurfaceAreaDensity_eq_of_isUnitNormalAt"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Evaluates hypersurfaceAreaDensity at any unit normal as sqrt(dotProduct nu (adj(g(x)) nu))."
+    - source: "Lemma 2.1 (paper/mathoverflow_477492.tex); equivalence of cofactor and intrinsic tangent Gram-determinant area densities"
+      lean: "Mathoverflow477492.hypersurfaceAreaDensity_eq_gram_det"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves the cofactor area density equals both sqrt(det g * <nu, g^{-1} nu>) and sqrt(det G) for any orthonormal tangent frame."
+    - source: "Section 1.2 and Section 2.1 (paper/mathoverflow_477492.tex); smoothness of positive conformal metric phi^2 I_n"
+      lean: "Mathoverflow477492.conformalMetric_isSmooth"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves conformalMetric n phi satisfies IsSmoothRiemannianMetric for every smooth strictly positive conformal factor phi."
+    - source: "Section 1.2 and Section 2.1 (paper/mathoverflow_477492.tex); global uniform ellipticity of bounded conformal metrics"
+      lean: "Mathoverflow477492.conformalMetric_isUniformlyElliptic"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves conformalMetric n phi satisfies IsUniformlyEllipticMetric when 0 < c_1 <= phi(x) <= c_2 globally."
+    - source: "Section 1.2 (paper/mathoverflow_477492.tex); constancy outside a compact set for conformal metrics"
+      lean: "Mathoverflow477492.conformalMetric_isFlatOutsideCompact"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves conformalMetric n phi satisfies IsFlatOutsideCompact when phi equals a positive constant outside a ball."
+    - source: "Lemma 2.1 (paper/mathoverflow_477492.tex); conformal hypersurface (n - 1)-volume formula"
+      lean: "Mathoverflow477492.conformalMetric_hypersurfaceArea"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves riemannianHypersurfaceArea of P for phi^2 I_n equals the (n - 1)-Hausdorff integral of phi^{n - 1} over P."
+    - source: "Lemma 2.1 (paper/mathoverflow_477492.tex); conformal n-volume formula"
+      lean: "Mathoverflow477492.conformalMetric_volume"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves riemannianVolume of Omega for phi^2 I_n equals the Lebesgue integral of phi^n over Omega."
+    - source: "Lemma 2.1 (paper/mathoverflow_477492.tex); finite Bochner conformal n-volume representation"
+      lean: "Mathoverflow477492.conformalMetric_volume_eq_ofReal"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves riemannianVolume for an integrable bounded conformal factor equals ENNReal.ofReal of the Bochner integral of phi^n."
+    - source: "Section 2.1 (paper/mathoverflow_477492.tex); bi-Lipschitz equivalence and metric completeness of riemannianDist"
+      lean: "Mathoverflow477492.riemannianDist_biLipschitz_and_complete"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves a uniformly elliptic smooth metric on R^n induces a complete distance globally bi-Lipschitz to the Euclidean metric."
+    - source: "Proposition 2.2(1) (paper/mathoverflow_477492.tex); superadditivity of relative De Giorgi perimeter on disjoint opens"
+      lean: "Mathoverflow477492.riemannianRelativePerimeter_sum_le"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves finite sums of Riemannian relative De Giorgi perimeters over pairwise disjoint open subsets are bounded by the ambient relative perimeter."
+    - source: "Section 1.2 and Proposition 2.2(1) (paper/mathoverflow_477492.tex); divergence pairing bound for conformal subunit vector fields"
+      lean: "Mathoverflow477492.conformal_div_pairing_le_relativePerimeter"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves the integral over Omega of div X is bounded by conformal relative De Giorgi perimeter whenever ||X|| <= phi^{n - 1}."
+    - source: "Proposition 2.2(1) (paper/mathoverflow_477492.tex); conformal-to-Euclidean relative perimeter lower bound"
+      lean: "Mathoverflow477492.conformal_relativePerimeter_ge_mul_euclidean"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves Per_g(Omega; U) >= c^{n - 1} Per_eucl(Omega; U) whenever phi >= c > 0 on U."
+    - source: "Proposition 2.2(2) (paper/mathoverflow_477492.tex); graph-chart Hausdorff (n - 1)-measure area formula"
+      lean: "Mathoverflow477492.lintegral_euclideanHausdorffMeasure_openEmbedding"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Establishes the (n - 1)-dimensional Euclidean Hausdorff measure formula on smooth embedded hypersurface charts."
+    - source: "Proposition 2.2(2) (paper/mathoverflow_477492.tex); zero n-dimensional Lebesgue measure of compact embedded hypersurfaces"
+      lean: "Mathoverflow477492.volume_eq_zero_of_hypersurface"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves every compact embedded smooth hypersurface in R^n has zero n-dimensional Lebesgue measure."
+    - source: "Proposition 2.2(2) (paper/mathoverflow_477492.tex); conformal Gauss-Green comparison and regular-open equality"
+      lean: "Mathoverflow477492.conformal_deGiorgiPerimeter_le_hypersurfaceArea"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves Per_g(Omega) <= Area_g(P) for every compact embedded smooth hypersurface P = frontier Omega, with equality iff Omega is regular open."
+    - source: "Proposition 2.2(3) (paper/mathoverflow_477492.tex); literal equality of regular-open sets with null symmetric difference"
+      lean: "Mathoverflow477492.eq_of_regularOpen_symmDiff_volume_zero"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves two regular-open subsets of R^n whose symmetric difference has zero Lebesgue measure are literally equal and share equal frontiers."
+    - source: "Proposition 2.3(1) (paper/mathoverflow_477492.tex); interior smooth mollifier approximation of relative perimeter"
+      lean: "Mathoverflow477492.exists_smooth_approx_of_euclideanRelativePerimeter"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Constructs smooth [0, 1]-valued functions approximating the indicator of Omega in L^1(K) with gradient L^1 norm on V at most Per_eucl(Omega; U) + eps."
+    - source: "Proposition 2.3(2) (paper/mathoverflow_477492.tex); global Gagliardo-Nirenberg-Sobolev inequality via Loomis-Whitney"
+      lean: "Mathoverflow477492.gagliardo_nirenberg_smooth"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves (int |w|^{n/(n-1)})^{(n-1)/n} <= int ||grad w|| for every compactly supported smooth function w on R^n (n >= 2)."
+    - source: "Proposition 2.3(2) (paper/mathoverflow_477492.tex); global Euclidean De Giorgi isoperimetric inequality"
+      lean: "Mathoverflow477492.euclidean_isoperimetric_inequality"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves vol(Omega)^{(n-1)/n} <= Per_eucl(Omega) for every bounded measurable subset Omega of R^n (n >= 2)."
+    - source: "Proposition 2.3(3) (paper/mathoverflow_477492.tex); relative Poincare inequality on Euclidean balls"
+      lean: "Mathoverflow477492.ball_relative_poincare"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Bounds min(vol(Omega cap B), vol(B \ Omega)) by C_B(n) r Per_eucl(Omega; B) on any ball B of radius r > 0."
+    - source: "Proposition 2.3(3) (paper/mathoverflow_477492.tex); relative Poincare inequality on overlapping chains of balls"
+      lean: "Mathoverflow477492.ball_chain_relative_poincare"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Bounds min(vol(Omega cap W), vol(W \ Omega)) by C_ch Per_eucl(Omega; U) for any connected positive-overlap finite chain of balls W in U."
+    - source: "Proposition 2.3(4) (paper/mathoverflow_477492.tex); unconditional exterior slab ray inequality"
+      lean: "Mathoverflow477492.exterior_ray_volume_le_perimeter"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves vol(Omega cap E cap {|x_{i_0}| < H}) <= H Per_eucl(Omega; E) for any bounded measurable Omega and coordinate-outward-closed open set E."
+    - source: "Section 3.1 (paper/mathoverflow_477492.tex); nonemptiness and compactness of unit spheres"
+      lean: "Mathoverflow477492.unitSphere_nonempty_compact"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves the unit sphere S^d in R^{d + 1} is nonempty and compact."
+    - source: "Section 3.1 (paper/mathoverflow_477492.tex); connectedness of unit spheres S^d for d >= 1"
+      lean: "Mathoverflow477492.unitSphere_isConnected"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves the unit sphere S^d in R^{d + 1} is connected for every d >= 1."
+    - source: "Proposition 3.1(1) (paper/mathoverflow_477492.tex); sub-dimensional nullhomotopy of maps S^k -> S^m (k < m)"
+      lean: "Mathoverflow477492.sphere_map_nullhomotopic_of_lt"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves every continuous map from S^k to S^m is nullhomotopic whenever k < m."
+    - source: "Proposition 3.1(2) (paper/mathoverflow_477492.tex); non-nullhomotopy of the identity on S^k (k >= 1)"
+      lean: "Mathoverflow477492.sphere_id_not_nullhomotopic"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves the identity map on S^k is not nullhomotopic for every k >= 1 via Milnor's analytic no-retraction argument."
+    - source: "Proposition 3.1(3) (paper/mathoverflow_477492.tex); non-homeomorphism of S^d and S^p x S^q (1 <= p, q < d)"
+      lean: "Mathoverflow477492.sphere_not_homeo_sphere_prod"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves S^d is not homeomorphic to S^p x S^q whenever 1 <= p < d and 1 <= q < d."
+    - source: "Proposition 3.1(3) (paper/mathoverflow_477492.tex); pairwise non-homeomorphism of distinct sphere products"
+      lean: "Mathoverflow477492.sphere_prod_not_homeo_of_lt"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves S^{p_1} x S^{q_1} is not homeomorphic to S^{p_2} x S^{q_2} whenever 1 <= p_1 <= q_1, 1 <= p_2 <= q_2, and p_1 < p_2."
+    - source: "Proposition 3.1(4) (paper/mathoverflow_477492.tex); component-count separation of disjoint compact connected unions"
+      lean: "Mathoverflow477492.disjoint_union_connected_not_homeo_of_card_ne"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves finite pairwise disjoint unions of nonempty connected compact subsets with distinct component counts are not homeomorphic."
+    - source: "Section 3.1 (paper/mathoverflow_477492.tex); Jordan-Brouwer uniqueness of bounded complement regions"
+      lean: "Mathoverflow477492.hasUniqueBoundedComplementRegion_of_connected_compl"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves a nonempty bounded open region Omega with frontier P and connected exterior (closure Omega)^c is the unique bounded complement region of P."
+    - source: "Lemma 3.3 (paper/mathoverflow_477492.tex); prime-weighted cluster unit-subset-sum uniqueness"
+      lean: "Mathoverflow477492.exists_prime_cluster_weights"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Constructs positive prime-reciprocal well weights admitting exactly k unit-sum subsets with pairwise distinct cardinalities 1, p_1, ..., p_{k - 1}."
+    - source: "Proposition 3.2 (paper/mathoverflow_477492.tex); classification of connected compact embedded smooth curves in R^2"
+      lean: "Mathoverflow477492.connected_compact_hypersurface_dim2_homeo_circle"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves every connected compact embedded smooth 1-manifold in R^2 is homeomorphic to the unit circle S^1."
+    - source: "Theorem 1.2(1) and Proposition 3.2 (paper/mathoverflow_477492.tex); topological uniqueness of connected smooth curves in R^2"
+      lean: "Mathoverflow477492.no_connected_nonhomeomorphic_dim2"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Proves any two connected compact embedded smooth hypersurfaces in R^2 are homeomorphic."
+    - source: "Theorem 1.1 (paper/mathoverflow_477492.tex); connected isoperimetric non-uniqueness, stability, and complete rigidity for n >= 3"
+      lean: "Mathoverflow477492.connected_isoperimetric_nonuniqueness"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Constructs for every n >= 3 a smooth complete flat-outside-compact conformal metric on R^n with unique smooth and Caccioppoli isoperimetric minimizers M ~= S^{n - 1} and N ~= S^1 x S^{n - 2} and quantitative weighted L^1 stability."
+    - source: "Theorem 1.2 (paper/mathoverflow_477492.tex); sharp dimension-two connected/disconnected isoperimetric dichotomy"
+      lean: "Mathoverflow477492.dimension_two_isoperimetric_dichotomy"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Establishes connected topological uniqueness in R^2 together with a smooth complete flat-outside-compact metric whose unique smooth isoperimetric minimizers are S^1 and S^1 u S^1 with Caccioppoli optimality and quantitative L^1 stability."
+    - source: "Corollary 1.3 (paper/mathoverflow_477492.tex); complete resolution of MathOverflow question 477492 in all dimensions n >= 2"
+      lean: "Mathoverflow477492.mathoverflow_477492"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Resolves MathOverflow 477492 for every n >= 2 by constructing a smooth complete flat-outside-compact Riemannian metric on R^n with two non-homeomorphic (connected for n >= 3) unique smooth and Caccioppoli isoperimetric hypersurfaces."
+    - source: "Theorem 1.4 (paper/mathoverflow_477492.tex); connected sphere-product co-minimizer family with CMC stability for n >= 3"
+      lean: "Mathoverflow477492.connected_sphere_product_cominimizer_family"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Constructs for every n >= 3 a smooth complete flat-outside-compact metric on R^n whose unique smooth isoperimetric minimizers are floor((n + 1)/2) pairwise non-homeomorphic connected hypersurfaces S^{n - 1} and S^p x S^{n - 1 - p} with CMC first variation and quadratic second-variation stability."
+    - source: "Theorem 1.5 (paper/mathoverflow_477492.tex); arbitrary finite multiplicity k of prime-cluster isoperimetric co-minimizers for n >= 2"
+      lean: "Mathoverflow477492.arbitrary_multiplicity_cluster_cominimizers"
+      module: "Mathoverflow477492"
+      status: "proved"
+      note: "Constructs for all n >= 2 and k >= 2 a smooth complete flat-outside-compact metric on R^n admitting exactly k unique pairwise non-homeomorphic smooth and Caccioppoli isoperimetric cluster co-minimizers."
+
+acknowledgements: "Built with Lean 4 and Mathlib by the mathlib community. Open problem sourced from MathOverflow question 477492 (Ali Taghavi, August 23, 2024)."
